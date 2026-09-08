@@ -4057,18 +4057,11 @@ print('========================================')
             }
 
             // Update dot indicators
-            var activeBrush = new System.Windows.Media.LinearGradientBrush(
-                System.Windows.Media.Color.FromRgb(0x7c, 0x3a, 0xed),
-                System.Windows.Media.Color.FromRgb(0x38, 0xbd, 0xf8),
-                new System.Windows.Point(0, 0),
-                new System.Windows.Point(1, 0));
-            var inactiveBrush = new System.Windows.Media.SolidColorBrush(
-                System.Windows.Media.Color.FromRgb(0x2d, 0x35, 0x50));
-
             for (int i = 0; i < _welcomeDots.Length; i++)
             {
                 if (_welcomeDots[i] != null)
-                    _welcomeDots[i].Background = (i == step - 1) ? (System.Windows.Media.Brush)activeBrush : inactiveBrush;
+                    _welcomeDots[i].SetResourceReference(Border.BackgroundProperty,
+                        i == step - 1 ? "PrimaryGradient" : "BorderBrush");
             }
 
             // Update Back button visibility

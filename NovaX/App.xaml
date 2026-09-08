@@ -4,6 +4,22 @@
              xmlns:helpers="clr-namespace:NovaX.Helpers"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <!-- Shared visual states; derived controls retain their existing templates. -->
+        <Style x:Key="InteractiveControlState" TargetType="Control">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.45" />
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SettingsDescription" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#94a3b8" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
         
         <Style TargetType="{x:Type ScrollViewer}">
             <Setter Property="helpers:SmoothScrollBehavior.IsSmoothScroll" Value="True" />
@@ -141,7 +157,7 @@
 
         
         <!-- Modern Glassmorphic Toggle Switch Style -->
-        <Style x:Key="ModernToggleSwitch" TargetType="CheckBox">
+        <Style x:Key="ModernToggleSwitch" TargetType="CheckBox" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Foreground" Value="White" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Focusable" Value="False" />
@@ -183,7 +199,7 @@
                                 <Setter TargetName="track" Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}" />
                                 <Setter TargetName="track" Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="16" ShadowDepth="0" Opacity="0.8" />
+                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="10" ShadowDepth="0" Opacity="0.35" />
                                     </Setter.Value>
                                 </Setter>
                                 <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right" />
@@ -208,7 +224,7 @@
                                 <Setter TargetName="track" Property="BorderBrush" Value="#ffffff" />
                                 <Setter TargetName="track" Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="22" ShadowDepth="0" Opacity="0.95" />
+                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="14" ShadowDepth="0" Opacity="0.5" />
                                     </Setter.Value>
                                 </Setter>
                             </MultiTrigger>
@@ -235,7 +251,7 @@
                                 BorderBrush="{DynamicResource PrimaryBrush}"
                                 BorderThickness="2.5">
                             <Border.Effect>
-                                <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="10" ShadowDepth="0" Opacity="0.8" />
+                                <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.3" />
                             </Border.Effect>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -243,7 +259,7 @@
                                 <Setter TargetName="thumbBorder" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
                                 <Setter TargetName="thumbBorder" Property="Effect">
                                     <Setter.Value>
-                                        <DropShadowEffect Color="{DynamicResource CyanAccentColor}" BlurRadius="16" ShadowDepth="0" Opacity="1.0" />
+                                        <DropShadowEffect Color="{DynamicResource CyanAccentColor}" BlurRadius="12" ShadowDepth="0" Opacity="0.5" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -253,7 +269,7 @@
             </Setter>
         </Style>
 
-        <Style x:Key="ModernSlider" TargetType="Slider">
+        <Style x:Key="ModernSlider" TargetType="Slider" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="OverridesDefaultStyle" Value="True" />
             <Setter Property="Focusable" Value="False" />
             <Setter Property="Template">
@@ -281,7 +297,7 @@
         
         
         <!-- Primary Gradient Action Button Style -->
-        <Style x:Key="PrimaryActionButton" TargetType="Button">
+        <Style x:Key="PrimaryActionButton" TargetType="Button" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Background" Value="{DynamicResource PrimaryGradient}" />
             <Setter Property="Foreground" Value="White" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -306,17 +322,20 @@
                                 <TranslateTransform x:Name="tt" X="0" Y="0" />
                             </Border.RenderTransform>
                             <Border.Effect>
-                                <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="12" ShadowDepth="0" Opacity="0.3" />
+                                <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="10" ShadowDepth="0" Opacity="0.18" />
                             </Border.Effect>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}" />
+                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="-2" Duration="0:0:0.10">
+                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="-1" Duration="0:0:0.12">
                                                 <DoubleAnimation.EasingFunction>
                                                     <QuadraticEase EasingMode="EaseOut" />
                                                 </DoubleAnimation.EasingFunction>
@@ -337,6 +356,7 @@
                                 </Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.78" />
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -347,7 +367,7 @@
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="-2" Duration="0:0:0.06" />
+                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.06" />
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.ExitActions>
@@ -359,7 +379,7 @@
         </Style>
 
         <!-- Glass Action Button Style -->
-        <Style x:Key="GlassActionButton" TargetType="Button">
+        <Style x:Key="GlassActionButton" TargetType="Button" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Background" Value="{DynamicResource CardInnerBadgeBrush}" />
             <Setter Property="Foreground" Value="#e2e8f0" />
             <Setter Property="FontWeight" Value="Medium" />
@@ -384,16 +404,19 @@
                                 <TranslateTransform x:Name="tt" X="0" Y="0" />
                             </Border.RenderTransform>
                             <Border.Effect>
-                                <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.15" />
+                                <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="6" ShadowDepth="0" Opacity="0.06" />
                             </Border.Effect>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}" />
+                            </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="-2" Duration="0:0:0.10">
+                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="-1" Duration="0:0:0.12">
                                                 <DoubleAnimation.EasingFunction>
                                                     <QuadraticEase EasingMode="EaseOut" />
                                                 </DoubleAnimation.EasingFunction>
@@ -417,6 +440,7 @@
                                 <Setter Property="Foreground" Value="#ffffff" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.78" />
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -427,7 +451,7 @@
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="-2" Duration="0:0:0.06" />
+                                            <DoubleAnimation Storyboard.TargetName="tt" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.06" />
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.ExitActions>
@@ -439,7 +463,7 @@
         </Style>
 
         <!-- Filter Pill Button Style -->
-        <Style x:Key="FilterPillButton" TargetType="RadioButton">
+        <Style x:Key="FilterPillButton" TargetType="RadioButton" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Background" Value="{DynamicResource CardBgBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
             <Setter Property="Foreground" Value="#94a3b8" />
@@ -488,7 +512,7 @@
         </Style>
 
         <!-- Console Filter Toggle Button Style -->
-        <Style x:Key="ConsoleFilterToggle" TargetType="RadioButton">
+        <Style x:Key="ConsoleFilterToggle" TargetType="RadioButton" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="Foreground" Value="#94a3b8" />
@@ -527,7 +551,7 @@
         </Style>
 
         <!-- Console Compact Toggle Switch Style -->
-        <Style x:Key="ConsoleToggleSwitch" TargetType="CheckBox">
+        <Style x:Key="ConsoleToggleSwitch" TargetType="CheckBox" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Foreground" Value="#94a3b8" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Focusable" Value="False" />
@@ -637,7 +661,7 @@
         </Style>
 
         <!-- Sidebar Nav Button Style with Smooth Slide Animation -->
-        <Style x:Key="SidebarNavButton" TargetType="RadioButton">
+        <Style x:Key="SidebarNavButton" TargetType="RadioButton" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="#94a3b8" />
             <Setter Property="FontSize" Value="13" />
@@ -649,14 +673,11 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="border"
+                        <Grid Background="Transparent"><Border x:Name="hoverLayer" CornerRadius="10" Background="{DynamicResource CardInnerBadgeBrush}" Opacity="0" IsHitTestVisible="False" /><Border x:Name="border"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="10"
+                                CornerRadius="10" BorderThickness="1" BorderBrush="Transparent"
                                 Padding="{TemplateBinding Padding}"
                                 RenderTransformOrigin="0.5,0.5">
-                            <Border.RenderTransform>
-                                <TranslateTransform x:Name="trans" X="0" Y="0" />
-                            </Border.RenderTransform>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
@@ -669,21 +690,21 @@
                                            RadiusX="1.75"
                                            RadiusY="1.75"
                                            HorizontalAlignment="Left"
-                                           Visibility="Collapsed"
+                                           Visibility="Hidden"
                                            Margin="0,0,8,0">
                                     <Rectangle.Effect>
-                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.9" />
+                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.5" />
                                     </Rectangle.Effect>
                                 </Rectangle>
                                 <ContentPresenter Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" />
                             </Grid>
-                        </Border>
+                        </Border></Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="trans" Storyboard.TargetProperty="X" To="5" Duration="0:0:0.10">
+                                            <DoubleAnimation Storyboard.TargetName="hoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.10">
                                                 <DoubleAnimation.EasingFunction>
                                                     <QuadraticEase EasingMode="EaseOut" />
                                                 </DoubleAnimation.EasingFunction>
@@ -694,7 +715,7 @@
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="trans" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.10">
+                                            <DoubleAnimation Storyboard.TargetName="hoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.10">
                                                 <DoubleAnimation.EasingFunction>
                                                     <QuadraticEase EasingMode="EaseOut" />
                                                 </DoubleAnimation.EasingFunction>
@@ -702,12 +723,13 @@
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.ExitActions>
-                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CardInnerBadgeBrush}" />
+                                
                                 <Setter Property="Foreground" Value="#ffffff" />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="border" Property="Background" Value="{DynamicResource CardInnerBadgeBrush}" />
                                 <Setter Property="Foreground" Value="{DynamicResource PrimaryLightBrush}" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                                 <Setter Property="FontWeight" Value="Bold" />
                                 <Setter TargetName="activeIndicator" Property="Visibility" Value="Visible" />
                             </Trigger>
@@ -763,7 +785,7 @@
         </Style>
 
         <!-- Theme Swatch Radio Button Style -->
-        <Style x:Key="ThemeSwatchButton" TargetType="RadioButton">
+        <Style x:Key="ThemeSwatchButton" TargetType="RadioButton" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="Background" Value="{DynamicResource CardBgBrush}" />
             <Setter Property="Foreground" Value="#94a3b8" />
             <Setter Property="Cursor" Value="Hand" />
@@ -847,14 +869,14 @@
             </Setter>
             <Setter Property="Effect">
                 <Setter.Value>
-                    <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.15" />
+                    <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="8" ShadowDepth="0" Opacity="0.06" />
                 </Setter.Value>
             </Setter>
             <Style.Triggers>
                 <EventTrigger RoutedEvent="MouseEnter">
                     <BeginStoryboard>
                         <Storyboard>
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.10">
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-1" Duration="0:0:0.10">
                                 <DoubleAnimation.EasingFunction>
                                     <QuadraticEase EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
@@ -882,11 +904,11 @@
 
         <!-- Settings Individual Row Card Style with Animated Smooth Hover -->
         <Style x:Key="SettingsRowCard" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource CardBgBrush}" />
+            <Setter Property="Background" Value="{DynamicResource CardInnerBadgeBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="11" />
-            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,15" />
             <Setter Property="Margin" Value="0,2,0,8" />
             <Setter Property="SnapsToDevicePixels" Value="True" />
             <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
@@ -897,14 +919,14 @@
             </Setter>
             <Setter Property="Effect">
                 <Setter.Value>
-                    <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="6" ShadowDepth="0" Opacity="0.1" />
+                    <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="6" ShadowDepth="0" Opacity="0.04" />
                 </Setter.Value>
             </Setter>
             <Style.Triggers>
                 <EventTrigger RoutedEvent="MouseEnter">
                     <BeginStoryboard>
                         <Storyboard>
-                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-2" Duration="0:0:0.10">
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-1" Duration="0:0:0.10">
                                 <DoubleAnimation.EasingFunction>
                                     <QuadraticEase EasingMode="EaseOut" />
                                 </DoubleAnimation.EasingFunction>
@@ -1313,7 +1335,7 @@
             </ControlTemplate.Triggers>
         </ControlTemplate>
 
-        <Style x:Key="NovaXModernComboBoxItem" TargetType="{x:Type ComboBoxItem}">
+        <Style x:Key="NovaXModernComboBoxItem" TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="SnapsToDevicePixels" Value="True" />
             <Setter Property="Padding" Value="10,6" />
             <Setter Property="Foreground" Value="#e2e8f0" />
@@ -1347,7 +1369,7 @@
             </Setter>
         </Style>
 
-        <Style x:Key="NovaXModernComboBox" TargetType="{x:Type ComboBox}">
+        <Style x:Key="NovaXModernComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource InteractiveControlState}">
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Background" Value="{DynamicResource CardBgBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -1355,8 +1377,9 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
             <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-            <Setter Property="Padding" Value="10,6,26,6" />
-            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Padding" Value="12,8,28,8" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="ItemContainerStyle" Value="{StaticResource NovaXModernComboBoxItem}" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -1405,7 +1428,10 @@
                             <Trigger Property="IsMouseOver" Value="true">
                                 <Setter TargetName="toggleButton" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
                             </Trigger>
-                            <Trigger Property="IsFocused" Value="true">
+                            <Trigger Property="IsKeyboardFocusWithin" Value="true">
+                                <Setter TargetName="toggleButton" Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
                                 <Setter TargetName="toggleButton" Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -1413,5 +1439,43 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- Toolbar metrics shared by primary and secondary actions. -->
+        <Style x:Key="EditorToolbarButton" TargetType="Button" BasedOn="{StaticResource GlassActionButton}">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="EditorToolbarPrimaryButton" TargetType="Button" BasedOn="{StaticResource EditorToolbarButton}">
+            <Setter Property="Background" Value="{DynamicResource PrimaryGradient}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        </Style>
+        <!-- Small vector flags avoid unsupported regional-indicator emoji in WPF. -->
+        <DrawingImage x:Key="FlagEnglish">
+            <DrawingImage.Drawing><DrawingGroup>
+                <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0 H24 V16 H0 Z" />
+                <GeometryDrawing Brush="#B22234" Geometry="M0,0 H24 V1.23 H0 Z M0,2.46 H24 V3.69 H0 Z M0,4.92 H24 V6.15 H0 Z M0,7.38 H24 V8.61 H0 Z M0,9.84 H24 V11.07 H0 Z M0,12.3 H24 V13.53 H0 Z M0,14.76 H24 V16 H0 Z" />
+                <GeometryDrawing Brush="#3C3B6E" Geometry="M0,0 H10 V8.61 H0 Z" />
+                <GeometryDrawing Brush="#FFFFFF" Geometry="M2,1 L2.4,2 L3.4,2 L2.6,2.6 L2.9,3.6 L2,3 L1.1,3.6 L1.4,2.6 L0.6,2 L1.6,2 Z M7,1 L7.4,2 L8.4,2 L7.6,2.6 L7.9,3.6 L7,3 L6.1,3.6 L6.4,2.6 L5.6,2 L6.6,2 Z M4.5,4.5 L4.9,5.5 L5.9,5.5 L5.1,6.1 L5.4,7.1 L4.5,6.5 L3.6,7.1 L3.9,6.1 L3.1,5.5 L4.1,5.5 Z" />
+            </DrawingGroup></DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="FlagPortuguese">
+            <DrawingImage.Drawing><DrawingGroup>
+                <GeometryDrawing Brush="#009B3A" Geometry="M0,0 H24 V16 H0 Z" />
+                <GeometryDrawing Brush="#FFDF00" Geometry="M12,1 L23,8 L12,15 L1,8 Z" />
+                <GeometryDrawing Brush="#002776"><GeometryDrawing.Geometry><EllipseGeometry Center="12,8" RadiusX="4" RadiusY="4" /></GeometryDrawing.Geometry></GeometryDrawing>
+                <GeometryDrawing Brush="#FFFFFF" Geometry="M8,6.4 Q12,5.8 16,9 L15.7,10 Q12,7 8,7.4 Z" />
+            </DrawingGroup></DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="FlagSpanish">
+            <DrawingImage.Drawing><DrawingGroup>
+                <GeometryDrawing Brush="#AA151B" Geometry="M0,0 H24 V16 H0 Z" />
+                <GeometryDrawing Brush="#F1BF00" Geometry="M0,4 H24 V12 H0 Z" />
+                <GeometryDrawing Brush="#AA151B" Geometry="M6,6 H9 V9 Q7.5,11 6,9 Z" />
+            </DrawingGroup></DrawingImage.Drawing>
+        </DrawingImage>
     </Application.Resources>
 </Application>

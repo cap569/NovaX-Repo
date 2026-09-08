@@ -189,7 +189,8 @@
                         </Grid.RowDefinitions>
 
                         
-                        <StackPanel Grid.Row="0">
+                        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,8">
+                        <StackPanel>
                             <TextBlock Text="{DynamicResource Loc_Nav_Header}"
                                        Foreground="#475569"
                                        FontSize="11"
@@ -297,6 +298,7 @@
                                 </StackPanel>
                             </RadioButton>
                         </StackPanel>
+                        </ScrollViewer>
 
                         
                         <Border Grid.Row="1"
@@ -360,10 +362,10 @@
                                         BorderBrush="{DynamicResource BorderBrush}"
                                         BorderThickness="1"
                                         CornerRadius="16"
-                                        Padding="18,14"
+                                        Padding="22,22"
                                         Margin="0,0,0,16">
                                     <Border.Effect>
-                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="20" ShadowDepth="0" Opacity="0.25" />
+                                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="16" ShadowDepth="0" Opacity="0.12" />
                                     </Border.Effect>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -373,17 +375,16 @@
 
                                         
                                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{DynamicResource Loc_Home_Welcome}" FontSize="19" FontWeight="Bold" Foreground="White" />
-                                                <TextBlock Text="NovaX V2" FontSize="19" FontWeight="ExtraBold" Foreground="{DynamicResource PrimaryBrush}" />
+                                            <WrapPanel Orientation="Horizontal">
+                                                <TextBlock Text="{DynamicResource Loc_Home_Welcome}" FontSize="23" FontWeight="Bold" Foreground="White" />
+                                                <TextBlock Text="NovaX V2" FontSize="23" FontWeight="ExtraBold" Foreground="{DynamicResource PrimaryBrush}" />
                                                 <Border Margin="10,0,0,0" Background="{DynamicResource CardInnerBadgeBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="8" Padding="6,2" VerticalAlignment="Center">
                                                     <TextBlock Text="{DynamicResource Loc_Home_Hero_Badge}" FontSize="10" Foreground="#4ade80" FontWeight="Bold" />
                                                 </Border>
-                                            </StackPanel>
+                                            </WrapPanel>
                                             <TextBlock Text="{DynamicResource Loc_Home_Hero_Desc}"
                                                        Foreground="#94a3b8"
-                                                       FontSize="11"
-                                                       Margin="0,4,0,0" />
+                                                       FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" />
                                         </StackPanel>
 
                                         
@@ -399,7 +400,7 @@
                                         </Button>
                                     </Grid>
                                 </Border>
-                                <TextBlock Text="{DynamicResource Loc_Home_LiveStatus_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
+                                <TextBlock Text="{DynamicResource Loc_Home_LiveStatus_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="12" FontWeight="Bold" Margin="2,4,0,12" />
 
                                 <Grid Margin="0,0,0,16">
                                     <Grid.ColumnDefinitions>
@@ -412,7 +413,7 @@
                                     </Grid.RowDefinitions>
 
                                     
-                                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HoverCard}" Padding="14,12" Margin="0,0,6,10">
+                                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HoverCard}" Padding="16,16" Margin="0,0,6,10">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -429,7 +430,7 @@
                                     </Border>
 
                                     
-                                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource HoverCard}" Padding="14,12" Margin="4,0,0,10">
+                                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource HoverCard}" Padding="16,16" Margin="4,0,0,10">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -446,7 +447,7 @@
                                     </Border>
 
                                     
-                                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource HoverCard}" Padding="14,12" Margin="0,0,6,0">
+                                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource HoverCard}" Padding="16,16" Margin="0,0,6,0">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -463,7 +464,7 @@
                                     </Border>
 
                                     
-                                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource HoverCard}" Padding="14,12" Margin="4,0,0,0">
+                                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource HoverCard}" Padding="16,16" Margin="4,0,0,0">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
@@ -474,14 +475,14 @@
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                 <TextBlock Text="{DynamicResource Loc_Home_Engine}" Foreground="#64748b" FontSize="10" />
-                                                <TextBlock Text="{DynamicResource Loc_Home_Engine_Desc}" Foreground="#4ade80" FontSize="12" FontWeight="Bold" Margin="0,2,0,0" />
+                                                <TextBlock Text="{DynamicResource Loc_Home_Engine_Desc}" TextWrapping="Wrap" Foreground="#4ade80" FontSize="12" FontWeight="Bold" Margin="0,2,0,0" />
                                             </StackPanel>
                                         </Grid>
                                     </Border>
                                 </Grid>
 
                                 
-                                <TextBlock Text="{DynamicResource Loc_Home_Changelog_Title}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
+                                <TextBlock Text="{DynamicResource Loc_Home_Changelog_Title}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="12" FontWeight="Bold" Margin="2,4,0,12" />
 
                                 <Border Style="{StaticResource HoverCard}" Padding="16,12" Margin="0,0,0,16">
                                     <StackPanel>
@@ -544,7 +545,7 @@
                                 </Border>
 
                                 
-                                <TextBlock Text="{DynamicResource Loc_Home_Quick_Actions}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
+                                <TextBlock Text="{DynamicResource Loc_Home_Quick_Actions}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="12" FontWeight="Bold" Margin="2,4,0,12" />
 
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -557,14 +558,14 @@
                                     <Button Grid.Column="0" Style="{StaticResource GlassActionButton}" Click="BtnGoToHub_Click" Margin="0,0,6,0" Padding="8,10">
                                         <StackPanel HorizontalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Loc_Home_Btn_ScriptHub}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Home_Btn_ScriptHub_Sub}" Foreground="#64748b" FontSize="8.5" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Home_Btn_ScriptHub_Sub}" Foreground="#64748b" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
                                     <Button Grid.Column="1" Style="{StaticResource GlassActionButton}" Click="BtnAttach_Click" Margin="3,0,3,0" Padding="8,10">
                                         <StackPanel HorizontalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Loc_Home_Btn_Attach}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Home_Btn_Attach_Sub}" Foreground="#64748b" FontSize="8.5" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Home_Btn_Attach_Sub}" Foreground="#64748b" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
@@ -574,14 +575,14 @@
                                                 <Path Data="{StaticResource GeoTag}" Fill="{DynamicResource CyanAccentBrush}" Width="10" Height="10" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center" />
                                                 <TextBlock Text="UNC Test" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" />
                                             </StackPanel>
-                                            <TextBlock Text="99% Benchmark" Foreground="{DynamicResource CyanAccentBrush}" FontSize="8.5" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                            <TextBlock Text="99% Benchmark" Foreground="{DynamicResource CyanAccentBrush}" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
                                     <Button Grid.Column="3" Style="{StaticResource GlassActionButton}" Click="BtnDiscord_Click" Margin="6,0,0,0" Padding="8,10">
                                         <StackPanel HorizontalAlignment="Center">
                                             <TextBlock Text="{DynamicResource Loc_Home_Btn_Discord}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Home_Btn_Discord_Sub}" Foreground="#64748b" FontSize="8.5" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Home_Btn_Discord_Sub}" Foreground="#64748b" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
                                 </Grid>
@@ -606,7 +607,7 @@
                             <!-- Row 2: Bottom Diagnostics & Status Bar -->
                             <RowDefinition Height="26" />
                             <!-- Row 3: Bottom Action Toolbar -->
-                            <RowDefinition Height="52" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
                         <!-- Top Tab Bar -->
@@ -870,98 +871,80 @@
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,1,0,0"
                                 CornerRadius="0,0,16,0"
-                                Padding="14,0">
-                            <Grid VerticalAlignment="Center">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                                Padding="12,8,12,2">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><WrapPanel Grid.Column="0" VerticalAlignment="Top">
 
                                 <!-- Left Actions: Execute, Clear, Snippets -->
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+
                                     <Button x:Name="btnMainExecute"
-                                            Style="{StaticResource PrimaryActionButton}"
+                                            Style="{StaticResource EditorToolbarPrimaryButton}"
                                             Click="BtnExecute_Click"
-                                            Margin="0,0,8,0"
-                                            Padding="16,8"
                                             ToolTip="Execute Script in Roblox">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Data="{StaticResource GeoPlay}" Fill="White" Width="13.5" Height="13.5" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Editor_Execute}" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center" />
+                                            <Path Data="{StaticResource GeoPlay}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Editor_Execute}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button Style="{StaticResource GlassActionButton}"
+                                    <Button Style="{StaticResource EditorToolbarButton}"
                                             Click="BtnClear_Click"
-                                            Margin="0,0,8,0"
-                                            Padding="12,8"
                                             ToolTip="Clear Editor">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Data="{StaticResource GeoBroom}" Fill="{DynamicResource PrimaryLightBrush}" Width="13.5" Height="13.5" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Editor_Clear}" FontSize="11" VerticalAlignment="Center" />
+                                            <Path Data="{StaticResource GeoBroom}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Editor_Clear}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
                                     <Button x:Name="btnSnippets"
-                                            Style="{StaticResource GlassActionButton}"
+                                            Style="{StaticResource EditorToolbarButton}"
                                             Click="BtnSnippets_Click"
-                                            Margin="0,0,8,0"
-                                            Padding="12,8"
                                             ToolTip="Insert Luau Snippets">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Data="{StaticResource GeoLightning}" Fill="{DynamicResource CyanAccentBrush}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="Snippets" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <Path Data="{StaticResource GeoLightning}" Fill="{DynamicResource CyanAccentBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="Snippets" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
-                                </StackPanel>
+
 
                                 <!-- Right Utilities: Open, Save, Copy, Attach -->
-                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,4,0">
-                                    <Button Style="{StaticResource GlassActionButton}"
+
+                                    <Button Style="{StaticResource EditorToolbarButton}"
                                             Click="BtnOpenFile_Click"
-                                            Margin="0,0,6,0"
-                                            Padding="11,8"
                                             ToolTip="Open Lua Script File">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Data="{StaticResource GeoFolderOpen}" Fill="{DynamicResource PrimaryLightBrush}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Editor_Open}" FontSize="11" VerticalAlignment="Center" />
+                                            <Path Data="{StaticResource GeoFolderOpen}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Editor_Open}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button Style="{StaticResource GlassActionButton}"
+                                    <Button Style="{StaticResource EditorToolbarButton}"
                                             Click="BtnSaveFile_Click"
-                                            Margin="0,0,6,0"
-                                            Padding="11,8"
                                             ToolTip="Save Script to File">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Data="{StaticResource GeoSave}" Fill="{DynamicResource PrimaryLightBrush}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Editor_Save}" FontSize="11" VerticalAlignment="Center" />
+                                            <Path Data="{StaticResource GeoSave}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Editor_Save}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button Style="{StaticResource GlassActionButton}"
+                                    <Button Style="{StaticResource EditorToolbarButton}"
                                             Click="BtnCopy_Click"
-                                            Margin="0,0,8,0"
-                                            Padding="11,8"
                                             ToolTip="Copy Script to Clipboard">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Data="{StaticResource GeoContentCopy}" Fill="{DynamicResource PrimaryLightBrush}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="{DynamicResource Loc_Editor_Copy}" FontSize="11" VerticalAlignment="Center" />
+                                            <Path Data="{StaticResource GeoContentCopy}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Editor_Copy}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button x:Name="btnMainAttach"
-                                            Style="{StaticResource PrimaryActionButton}"
-                                            Click="BtnAttach_Click"
-                                            Padding="16,8"
+                                    </WrapPanel><Button Grid.Column="1" x:Name="btnMainAttach"
+                                            Style="{StaticResource EditorToolbarButton}"
+                                            Click="BtnAttach_Click" Margin="0,0,0,6"
                                             ToolTip="Attach to Roblox">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoSyringe}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                            <TextBlock x:Name="txtMainAttachLabel" Text="{DynamicResource Loc_Editor_Attach}" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="txtMainAttachLabel" Text="{DynamicResource Loc_Editor_Attach}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
-                                </StackPanel>
+
                             </Grid>
                         </Border>
                     </Grid>
@@ -1907,21 +1890,21 @@
                                 
                                 <!-- Settings Header -->
                                 <StackPanel Margin="0,0,0,16">
-                                    <TextBlock Text="{DynamicResource Loc_Settings_Title}" FontSize="18" FontWeight="ExtraBold" Foreground="White" />
-                                    <TextBlock Text="Customize your NovaX experience, editor preferences and injection options." Foreground="#64748b" FontSize="11" Margin="0,3,0,0" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Title}" FontSize="24" FontWeight="ExtraBold" Foreground="White" />
+                                    <TextBlock Text="Customize your NovaX experience, editor preferences and injection options." TextWrapping="Wrap" Foreground="#94a3b8" FontSize="12" Margin="0,3,0,0" />
                                 </StackPanel>
 
                                 <!-- ========================================== -->
                                 <!-- 1. APPEARANCE SECTION                      -->
                                 <!-- ========================================== -->
-                                <TextBlock Text="{DynamicResource Loc_Settings_Appearance_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
-                                <Border Style="{StaticResource HoverCard}" Padding="18,16" Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Loc_Settings_Appearance_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,8,0,12" />
+                                <Border Style="{StaticResource HoverCard}" Padding="18,16" Margin="0,0,0,20">
                                     <StackPanel>
                                         <!-- Theme Swatches Row -->
                                         <TextBlock Text="{DynamicResource Loc_Settings_Theme_Title}" FontWeight="SemiBold" Foreground="White" FontSize="13" />
                                         <TextBlock Text="{DynamicResource Loc_Settings_Theme_Desc}" Foreground="#64748b" FontSize="11" Margin="0,2,0,12" />
 
-                                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,20">
                                             <!-- 1. NovaX Blue -->
                                             <RadioButton x:Name="rbThemeNovaX"
                                                          GroupName="ThemeSelectionGroup"
@@ -2072,7 +2055,7 @@
                                         <Border Height="1" Background="{DynamicResource BorderBrush}" Opacity="0.4" Margin="0,2,0,12" />
 
                                         <!-- Custom Hex Code Input Inline -->
-                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8" Padding="14,10">
+                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -2081,7 +2064,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_CustomHex_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="Choose any custom hex color for borders, highlights, and editor cursor." Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="Choose any custom hex color for borders, highlights, and editor cursor." Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <Border Grid.Column="1" Background="#050e1f" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8,4" Margin="0,0,8,0">
                                                     <TextBox x:Name="txtCustomHex" Text="#2684ff" Background="Transparent" BorderThickness="0" Foreground="White" FontSize="12" FontFamily="Consolas" VerticalAlignment="Center" CaretBrush="{DynamicResource CyanAccentBrush}" />
@@ -2093,7 +2076,7 @@
                                         </Border>
 
                                          <!-- Neon Glow Intensity Card -->
-                                         <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8" Padding="12,10">
+                                         <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8">
                                              <Grid>
                                                  <Grid.ColumnDefinitions>
                                                      <ColumnDefinition Width="*" />
@@ -2101,7 +2084,7 @@
                                                  </Grid.ColumnDefinitions>
                                                  <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
                                                      <TextBlock Text="{DynamicResource Loc_Settings_Glow_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                     <TextBlock Text="{DynamicResource Loc_Settings_Glow_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                     <TextBlock Text="{DynamicResource Loc_Settings_Glow_Desc}" Style="{StaticResource SettingsDescription}" />
                                                  </StackPanel>
                                                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                                                      <RadioButton x:Name="rbGlowLow" Content="{DynamicResource Loc_Settings_Glow_Low}" GroupName="GlowGroup" Style="{StaticResource ThemeSwatchButton}" Tag="0.3" Click="RbGlow_Click" Margin="0,0,6,0" Padding="8,4" FontSize="11" />
@@ -2121,7 +2104,7 @@
                                                 <Grid Grid.Row="0">
                                                     <StackPanel>
                                                         <TextBlock Text="{DynamicResource Loc_Settings_Opacity_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                        <TextBlock Text="{DynamicResource Loc_Settings_Opacity_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                        <TextBlock Text="{DynamicResource Loc_Settings_Opacity_Desc}" Style="{StaticResource SettingsDescription}" />
                                                     </StackPanel>
                                                     <TextBlock x:Name="txtWindowOpacityLabel" Text="100%" Foreground="{DynamicResource PrimaryLightBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                                 </Grid>
@@ -2143,11 +2126,11 @@
                                 <!-- ========================================== -->
                                 <!-- 2. MONACO EDITOR SECTION                   -->
                                 <!-- ========================================== -->
-                                <TextBlock Text="{DynamicResource Loc_Settings_Editor_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
-                                <Border Style="{StaticResource HoverCard}" Padding="16,14" Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Loc_Settings_Editor_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,8,0,12" />
+                                <Border Style="{StaticResource HoverCard}" Padding="18,18" Margin="0,0,0,20">
                                     <StackPanel>
                                         <!-- Font Family Card -->
-                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8" Padding="12,10">
+                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -2155,7 +2138,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_FontFamily_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_FontFamily_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_FontFamily_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <ComboBox Grid.Column="1"
                                                           x:Name="cmbEditorFontFamily"
@@ -2180,7 +2163,7 @@
                                                 <Grid Grid.Row="0">
                                                     <StackPanel>
                                                         <TextBlock Text="{DynamicResource Loc_Settings_FontSize_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                        <TextBlock Text="Adjust Monaco code text size" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                        <TextBlock Text="Adjust Monaco code text size" Style="{StaticResource SettingsDescription}" />
                                                     </StackPanel>
                                                     <TextBlock x:Name="txtFontSizeLabel" Text="14px" Foreground="{DynamicResource PrimaryLightBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                                 </Grid>
@@ -2206,7 +2189,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_WordWrap_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_WordWrap_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_WordWrap_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkWordWrap"
@@ -2227,7 +2210,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_Minimap_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_Minimap_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_Minimap_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkMinimap"
@@ -2245,8 +2228,8 @@
                                 <!-- ========================================== -->
                                 <!-- 3. EXECUTOR BEHAVIOR SECTION               -->
                                 <!-- ========================================== -->
-                                <TextBlock Text="{DynamicResource Loc_Settings_Exec_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
-                                <Border Style="{StaticResource HoverCard}" Padding="16,14" Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Loc_Settings_Exec_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,8,0,12" />
+                                <Border Style="{StaticResource HoverCard}" Padding="18,18" Margin="0,0,0,20">
                                     <StackPanel>
                                         <!-- Auto-Attach Card -->
                                         <Border Style="{StaticResource SettingsRowCard}">
@@ -2257,7 +2240,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_AutoInject_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_AutoInject_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_AutoInject_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkAutoInject"
@@ -2278,7 +2261,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="Automatic Updates" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="Automatically check, download, and apply safe updates on startup." Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="Automatically check, download, and apply safe updates on startup." Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkAutoUpdate"
@@ -2300,7 +2283,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_Fps_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_Fps_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_Fps_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkFpsUnlocker"
@@ -2322,7 +2305,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_TopMost_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_TopMost_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_TopMost_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkTopMost"
@@ -2343,7 +2326,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="{DynamicResource Loc_Settings_ClearOnExec_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="{DynamicResource Loc_Settings_ClearOnExec_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{DynamicResource Loc_Settings_ClearOnExec_Desc}" Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkClearOnExecute"
@@ -2356,10 +2339,10 @@
                                         </Border>
 
                                         <!-- Custom Attach Notification Inputs -->
-                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8" Padding="12,10">
+                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,8">
                                             <StackPanel>
                                                 <TextBlock Text="Velocity In-Game Notification" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                <TextBlock Text="Customize the in-game banner title and message shown when NovaX injects." Foreground="#64748b" FontSize="10.5" Margin="0,2,0,8" />
+                                                <TextBlock Text="Customize the in-game banner title and message shown when NovaX injects." Style="{StaticResource SettingsDescription}" Margin="0,2,0,8" />
                                                 
                                                 <Grid Margin="0,0,0,6">
                                                     <Grid.ColumnDefinitions>
@@ -2383,7 +2366,7 @@
                                         </Border>
 
                                         <!-- Kill Roblox Emergency Action Button -->
-                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,0" Padding="12,10">
+                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,0">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -2391,7 +2374,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
                                                     <TextBlock Text="Kill Roblox Process" FontWeight="SemiBold" Foreground="#f87171" FontSize="12.5" />
-                                                    <TextBlock Text="Instantly force close all active Roblox client instances safely." Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="Instantly force close all active Roblox client instances safely." Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <Button Grid.Column="1" Style="{StaticResource GlassActionButton}" Background="#3b1116" BorderBrush="#7f1d1d" Padding="14,6" Click="BtnKillRoblox_Click">
                                                     <StackPanel Orientation="Horizontal">
@@ -2406,7 +2389,7 @@
                                 <!-- ========================================== -->
                                 <!-- 4. DISCORD RICH PRESENCE SECTION           -->
                                 <!-- ========================================== -->
-                                <TextBlock Text="DISCORD INTEGRATION" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
+                                <TextBlock Text="DISCORD INTEGRATION" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,8,0,12" />
                                 <Border Style="{StaticResource HoverCard}" Padding="18,16" Margin="0,0,0,16">
                                     <StackPanel>
                                         <!-- Discord RPC Toggle Card -->
@@ -2423,7 +2406,7 @@
                                                             <TextBlock Text="Live Activity" Foreground="{DynamicResource CyanAccentBrush}" FontSize="9.5" FontWeight="Bold" />
                                                         </Border>
                                                     </StackPanel>
-                                                    <TextBlock Text="Display your NovaX scripting activity, status, and transparent logo on Discord." Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="Display your NovaX scripting activity, status, and transparent logo on Discord." Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkDiscordRpc"
@@ -2436,7 +2419,7 @@
                                         </Border>
 
                                         <!-- Show Active Game Toggle Card -->
-                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,14">
+                                        <Border Style="{StaticResource SettingsRowCard}" Margin="0,0,0,20">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -2444,7 +2427,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,24,0">
                                                     <TextBlock Text="Display Active Game Name" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                                    <TextBlock Text="Automatically detect and display the active Roblox game in your status." Foreground="#64748b" FontSize="10.5" Margin="0,2,0,0" />
+                                                    <TextBlock Text="Automatically detect and display the active Roblox game in your status." Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
                                                 <CheckBox Grid.Column="1"
                                                           x:Name="chkDiscordRpcShowGame"
@@ -2525,40 +2508,37 @@
                                 <!-- ========================================== -->
                                 <!-- 5. LANGUAGE SECTION                        -->
                                 <!-- ========================================== -->
-                                <TextBlock Text="{DynamicResource Loc_Settings_Lang_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,0,0,8" />
+                                <TextBlock Text="{DynamicResource Loc_Settings_Lang_Header}" Foreground="{DynamicResource PrimaryLightBrush}" FontSize="11" FontWeight="Bold" Margin="2,8,0,12" />
                                 <Border Style="{StaticResource HoverCard}" Padding="18,16" Margin="0,0,0,16">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource Loc_Settings_Lang_Title}" FontWeight="SemiBold" Foreground="White" FontSize="12.5" />
-                                        <TextBlock Text="{DynamicResource Loc_Settings_Lang_Desc}" Foreground="#64748b" FontSize="10.5" Margin="0,2,0,12" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Lang_Desc}" Style="{StaticResource SettingsDescription}" Margin="0,2,0,12" />
 
                                         <WrapPanel Orientation="Horizontal">
                                             <!-- English -->
                                             <RadioButton x:Name="rbLangEn"
                                                          GroupName="LanguageSelectionGroup"
-                                                         Content="🇺🇸 English (US)"
                                                          Style="{StaticResource FilterPillButton}"
                                                          IsChecked="True"
                                                          Click="LangRadioButton_Click"
                                                          Tag="en"
-                                                         Margin="0,0,8,8" />
+                                                         Margin="0,0,8,8" ><StackPanel Orientation="Horizontal"><Image Source="{StaticResource FlagEnglish}" Width="24" Height="16" Margin="0,0,8,0" /><TextBlock Text="English (US)" VerticalAlignment="Center" /></StackPanel></RadioButton>
 
                                             <!-- Portuguese -->
                                             <RadioButton x:Name="rbLangPt"
                                                          GroupName="LanguageSelectionGroup"
-                                                         Content="🇧🇷 Português (Brasil)"
                                                          Style="{StaticResource FilterPillButton}"
                                                          Click="LangRadioButton_Click"
                                                          Tag="pt-BR"
-                                                         Margin="0,0,8,8" />
+                                                         Margin="0,0,8,8" ><StackPanel Orientation="Horizontal"><Image Source="{StaticResource FlagPortuguese}" Width="24" Height="16" Margin="0,0,8,0" /><TextBlock Text="Português (Brasil)" VerticalAlignment="Center" /></StackPanel></RadioButton>
 
                                             <!-- Spanish -->
                                             <RadioButton x:Name="rbLangEs"
                                                          GroupName="LanguageSelectionGroup"
-                                                         Content="🇪🇸 Español"
                                                          Style="{StaticResource FilterPillButton}"
                                                          Click="LangRadioButton_Click"
                                                          Tag="es"
-                                                         Margin="0,0,8,8" />
+                                                         Margin="0,0,8,8" ><StackPanel Orientation="Horizontal"><Image Source="{StaticResource FlagSpanish}" Width="24" Height="16" Margin="0,0,8,0" /><TextBlock Text="Español" VerticalAlignment="Center" /></StackPanel></RadioButton>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>
@@ -3156,13 +3136,13 @@
                 <Border HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         Width="390"
-                        Background="#1a1f2e"
-                        BorderBrush="#2d3550"
+                        Background="{DynamicResource CardBgBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1.2"
                         CornerRadius="10"
                         Padding="32,28,32,24">
                     <Border.Effect>
-                        <DropShadowEffect Color="#7c3aed" BlurRadius="40" ShadowDepth="0" Opacity="0.25" />
+                        <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="40" ShadowDepth="0" Opacity="0.25" />
                     </Border.Effect>
                     <StackPanel>
 
@@ -3170,8 +3150,8 @@
                         <Border Width="40" Height="4" CornerRadius="2" Margin="0,0,0,18" HorizontalAlignment="Left">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#7c3aed" Offset="0" />
-                                    <GradientStop Color="#38bdf8" Offset="1" />
+                                    <GradientStop Color="{DynamicResource PrimaryColor}" Offset="0" />
+                                    <GradientStop Color="{DynamicResource CyanAccentColor}" Offset="1" />
                                 </LinearGradientBrush>
                             </Border.Background>
                         </Border>
@@ -3185,7 +3165,7 @@
                                        FontWeight="SemiBold" Margin="0,0,0,10" />
                             <TextBlock Text="{DynamicResource Loc_Welcome_Intro}"
                                        Foreground="#94a3b8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,18" />
-                            <Border Background="#0f1628" CornerRadius="8" Padding="16,12" Margin="0,0,0,22">
+                            <Border Background="{DynamicResource CardInnerBadgeBrush}" CornerRadius="8" Padding="16,12" Margin="0,0,0,22">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                         <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource CyanAccentBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
@@ -3213,7 +3193,7 @@
                                        Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,8" />
                             <TextBlock Text="{DynamicResource Loc_Welcome_Step2_Desc}"
                                        Foreground="#94a3b8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,16" />
-                            <Border Background="#0f1628" CornerRadius="8" Padding="16,12" Margin="0,0,0,22">
+                            <Border Background="{DynamicResource CardInnerBadgeBrush}" CornerRadius="8" Padding="16,12" Margin="0,0,0,22">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                         <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource CyanAccentBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
@@ -3237,7 +3217,7 @@
                                        Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,8" />
                             <TextBlock Text="{DynamicResource Loc_Welcome_Step3_Desc}"
                                        Foreground="#94a3b8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,16" />
-                            <Border Background="#0f1628" CornerRadius="8" Padding="16,12" Margin="0,0,0,22">
+                            <Border Background="{DynamicResource CardInnerBadgeBrush}" CornerRadius="8" Padding="16,12" Margin="0,0,0,22">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                         <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource CyanAccentBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
@@ -3266,11 +3246,11 @@
                         <!-- Step indicator dots -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
                             <Border x:Name="wDot1" Width="8" Height="8" CornerRadius="4" Margin="3,0">
-                                <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#7c3aed" Offset="0"/><GradientStop Color="#38bdf8" Offset="1"/></LinearGradientBrush></Border.Background>
+                                <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="{DynamicResource PrimaryColor}" Offset="0"/><GradientStop Color="{DynamicResource CyanAccentColor}" Offset="1"/></LinearGradientBrush></Border.Background>
                             </Border>
-                            <Border x:Name="wDot2" Width="8" Height="8" CornerRadius="4" Margin="3,0" Background="#2d3550" />
-                            <Border x:Name="wDot3" Width="8" Height="8" CornerRadius="4" Margin="3,0" Background="#2d3550" />
-                            <Border x:Name="wDot4" Width="8" Height="8" CornerRadius="4" Margin="3,0" Background="#2d3550" />
+                            <Border x:Name="wDot2" Width="8" Height="8" CornerRadius="4" Margin="3,0" Background="{DynamicResource BorderBrush}" />
+                            <Border x:Name="wDot3" Width="8" Height="8" CornerRadius="4" Margin="3,0" Background="{DynamicResource BorderBrush}" />
+                            <Border x:Name="wDot4" Width="8" Height="8" CornerRadius="4" Margin="3,0" Background="{DynamicResource BorderBrush}" />
                         </StackPanel>
 
                         <!-- Navigation buttons -->
@@ -3292,7 +3272,7 @@
                                     Visibility="Collapsed"
                                     Background="Transparent"
                                     BorderThickness="1"
-                                    BorderBrush="#2d3550">
+                                    BorderBrush="{DynamicResource BorderBrush}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border x:Name="backBorder" BorderBrush="{TemplateBinding BorderBrush}"
@@ -3328,8 +3308,8 @@
                                     BorderBrush="Transparent">
                                 <Button.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#5b21b6" Offset="0"/>
-                                        <GradientStop Color="#2563eb" Offset="1"/>
+                                        <GradientStop Color="{DynamicResource PrimaryColor}" Offset="0"/>
+                                        <GradientStop Color="{DynamicResource PrimaryLightColor}" Offset="1"/>
                                     </LinearGradientBrush>
                                 </Button.Background>
                                 <Button.Template>
@@ -3368,7 +3348,7 @@
                                     Padding="16,10"
                                     Background="Transparent"
                                     BorderThickness="1"
-                                    BorderBrush="#2d3550">
+                                    BorderBrush="{DynamicResource BorderBrush}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border x:Name="skipBorder"
