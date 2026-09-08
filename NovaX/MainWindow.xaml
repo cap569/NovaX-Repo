@@ -799,7 +799,7 @@
                                 Background="{DynamicResource HeaderBgBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,1,0,0"
-                                Padding="10,0">
+                                Padding="12,0">
                             <Grid VerticalAlignment="Center">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
@@ -872,33 +872,46 @@
                                 BorderThickness="0,1,0,0"
                                 CornerRadius="0,0,16,0"
                                 Padding="12,8,12,2">
-                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><WrapPanel Grid.Column="0" VerticalAlignment="Top">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.25*" MinWidth="73" MaxWidth="104" />
+                                    <ColumnDefinition Width="0.08*" MinWidth="3" MaxWidth="8" />
+                                    <ColumnDefinition Width="*" MinWidth="68" MaxWidth="86" />
+                                    <ColumnDefinition Width="0.08*" MinWidth="3" MaxWidth="8" />
+                                    <ColumnDefinition Width="1.3*" MinWidth="74" MaxWidth="108" />
+                                    <ColumnDefinition Width="0.08*" MinWidth="3" MaxWidth="8" />
+                                    <ColumnDefinition Width="*" MinWidth="58" MaxWidth="86" />
+                                    <ColumnDefinition Width="0.08*" MinWidth="3" MaxWidth="8" />
+                                    <ColumnDefinition Width="*" MinWidth="71" MaxWidth="86" />
+                                    <ColumnDefinition Width="0.08*" MinWidth="3" MaxWidth="8" />
+                                    <ColumnDefinition Width="*" MinWidth="63" MaxWidth="86" />
+                                    <ColumnDefinition Width="0.5*" MinWidth="8" />
+                                    <ColumnDefinition Width="1.2*" MinWidth="70" MaxWidth="100" />
+                                </Grid.ColumnDefinitions>
+                                <!-- Flexible columns reduce interior space before shrinking labels or icons. -->
 
                                 <!-- Left Actions: Execute, Clear, Snippets -->
 
-                                    <Button x:Name="btnMainExecute"
+                                    <Button Grid.Column="0" x:Name="btnMainExecute"
                                             Style="{StaticResource EditorToolbarPrimaryButton}"
-                                            Click="BtnExecute_Click"
-                                            ToolTip="Execute Script in Roblox">
+                                            Click="BtnExecute_Click">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoPlay}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock Text="{DynamicResource Loc_Editor_Execute}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button Style="{StaticResource EditorToolbarButton}"
-                                            Click="BtnClear_Click"
-                                            ToolTip="Clear Editor">
+                                    <Button Grid.Column="2" Style="{StaticResource EditorToolbarButton}"
+                                            Click="BtnClear_Click">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoBroom}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock Text="{DynamicResource Loc_Editor_Clear}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button x:Name="btnSnippets"
+                                    <Button Grid.Column="4" x:Name="btnSnippets"
                                             Style="{StaticResource EditorToolbarButton}"
-                                            Click="BtnSnippets_Click"
-                                            ToolTip="Insert Luau Snippets">
+                                            Click="BtnSnippets_Click">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoLightning}" Fill="{DynamicResource CyanAccentBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock Text="Snippets" VerticalAlignment="Center" />
@@ -908,37 +921,32 @@
 
                                 <!-- Right Utilities: Open, Save, Copy, Attach -->
 
-                                    <Button Style="{StaticResource EditorToolbarButton}"
-                                            Click="BtnOpenFile_Click"
-                                            ToolTip="Open Lua Script File">
+                                    <Button Grid.Column="6" Style="{StaticResource EditorToolbarButton}"
+                                            Click="BtnOpenFile_Click">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoFolderOpen}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock Text="{DynamicResource Loc_Editor_Open}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button Style="{StaticResource EditorToolbarButton}"
-                                            Click="BtnSaveFile_Click"
-                                            ToolTip="Save Script to File">
+                                    <Button Grid.Column="8" Style="{StaticResource EditorToolbarButton}"
+                                            Click="BtnSaveFile_Click">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoSave}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock Text="{DynamicResource Loc_Editor_Save}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
 
-                                    <Button Style="{StaticResource EditorToolbarButton}"
-                                            Click="BtnCopy_Click"
-                                            ToolTip="Copy Script to Clipboard">
+                                    <Button Grid.Column="10" Style="{StaticResource EditorToolbarButton}"
+                                            Click="BtnCopy_Click">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoContentCopy}" Fill="{DynamicResource PrimaryLightBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock Text="{DynamicResource Loc_Editor_Copy}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
-
-                                    </WrapPanel><Button Grid.Column="1" x:Name="btnMainAttach"
-                                            Style="{StaticResource EditorToolbarButton}"
-                                            Click="BtnAttach_Click" Margin="0,0,0,6"
-                                            ToolTip="Attach to Roblox">
+                                <Button Grid.Column="12" x:Name="btnMainAttach"
+                                            Style="{StaticResource EditorToolbarPrimaryButton}"
+                                            Click="BtnAttach_Click" Margin="0,0,0,6">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Path Data="{StaticResource GeoSyringe}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
                                             <TextBlock x:Name="txtMainAttachLabel" Text="{DynamicResource Loc_Editor_Attach}" VerticalAlignment="Center" />

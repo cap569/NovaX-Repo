@@ -2802,6 +2802,7 @@ print('========================================')
                 webViewEditor.Visibility = Visibility.Hidden;
             }
             modal.Visibility = Visibility.Visible;
+            AnimateView(modal);
         }
 
         private void HideModal(FrameworkElement? modal)
@@ -3163,9 +3164,9 @@ print('========================================')
             view.Opacity = 1.0;
             var fadeAnim = new DoubleAnimation
             {
-                From = 0.3,
+                From = 0.0,
                 To = 1.0,
-                Duration = TimeSpan.FromMilliseconds(140),
+                Duration = TimeSpan.FromMilliseconds(220),
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
             view.BeginAnimation(UIElement.OpacityProperty, fadeAnim);
@@ -3179,9 +3180,9 @@ print('========================================')
             {
                 var slideAnim = new DoubleAnimation
                 {
-                    From = 8.0,
+                    From = 4.0,
                     To = 0.0,
-                    Duration = TimeSpan.FromMilliseconds(140),
+                    Duration = TimeSpan.FromMilliseconds(220),
                     EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
                 };
                 tt.BeginAnimation(TranslateTransform.YProperty, slideAnim);
@@ -4055,6 +4056,8 @@ print('========================================')
                         ? Visibility.Visible
                         : Visibility.Collapsed;
             }
+
+            AnimateView(_welcomeStepPanels[step - 1]);
 
             // Update dot indicators
             for (int i = 0; i < _welcomeDots.Length; i++)

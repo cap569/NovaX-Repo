@@ -17,7 +17,7 @@ namespace NovaX.Bootstrapper.Services
 
         private const string VersionEndpoint = "https://getnovaxv2.vercel.app/version.json";
         public const string CurrentTargetVersion = "2.3.5";
-        public const string CurrentExpectedSha256 = "eb6929b2712207d8be81487ac119d4856a2b042f18181d4f9d8956e4abf57cb0";
+        public const string CurrentExpectedSha256 = "7b2c6cda5b54d3eee99b3630922e19e57408d4473fa26f75eb0ca7db3ec209ce";
         public const string DefaultDownloadUrl = "https://getnovaxv2.vercel.app/downloads/NovaX_Latest.zip";
 
         private string GetCredentialFilePath()
