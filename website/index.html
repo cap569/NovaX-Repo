@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaX V2 — Fast, Clean & Crash-Free Roblox Scripting</title>
+    <meta name="description" content="NovaX V2 is a modern, ultra-fast and reliable Roblox Luau script executor with 99% UNC, Monaco Editor, Script Hub, and multi-language support.">
+    <meta name="keywords" content="Roblox Executor, NovaX, NovaX V2, Luau Script, Roblox Exploit, Script Hub, Monaco Editor, Blox Fruits Script, Rivals Script">
+    
+    
+    <meta property="og:title" content="NovaX V2 — Fast, Clean & Crash-Free Roblox Executor">
+    <meta property="og:description" content="Run your favorite Roblox scripts smoothly with 99% UNC compatibility, Monaco Editor, and built-in Script Hub.">
+    <meta property="og:image" content="favicon.png">
+    <meta property="og:theme-color" content="#2684ff">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="favicon.png">
+
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div class="mouse-light" id="mouseLight"></div>
+
+    
+    <div class="bg-grid"></div>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    
+    <div class="toast-container" id="toastContainer"></div>
+
+    
+    
+    
+    <header class="header">
+        <div class="logo">
+            <img src="novax_logo.png" alt="NovaX" style="width: 32px; height: 32px; border-radius: 8px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);">
+            <span class="logo-text">Nova<span class="highlight">X</span></span>
+            <span class="version-tag">v2.3.5</span>
+        </div>
+
+        <nav class="nav" id="navMenu">
+            <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+            <a href="novaxweb.html" class="nav-link" target="_blank" style="color: var(--cyan);"><i class="fa-solid fa-code"></i> <span data-i18n="nav_webstudio">Web Studio</span></a>
+            <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
+            <a href="#scripthub" class="nav-link" data-i18n="nav_scripthub">Script Hub</a>
+            <a href="#tools" class="nav-link" data-i18n="nav_tools">Tools</a>
+            <a href="#docs" class="nav-link" data-i18n="nav_docs">Docs &amp; UNC</a>
+            <a href="#compare" class="nav-link" data-i18n="nav_compare">Why NovaX</a>
+            <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+            <a href="#changelog" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> Changelog</a>
+            <a href="#contributors" class="nav-link" data-i18n="nav_contributors">Team</a>
+        </nav>
+
+        <div class="header-actions">
+            
+            <div class="lang-dropdown">
+                <button class="lang-btn" id="langBtn" aria-label="Select Language">
+                    <i class="fa-solid fa-globe text-accent"></i>
+                    <span id="currentLangText">EN</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <div class="lang-item active" data-lang="en">
+                        <span class="lang-code-tag">EN</span> English
+                    </div>
+                    <div class="lang-item" data-lang="es">
+                        <span class="lang-code-tag">ES</span> Español
+                    </div>
+                    <div class="lang-item" data-lang="pt">
+                        <span class="lang-code-tag">PT</span> Português
+                    </div>
+                </div>
+            </div>
+
+            
+            <a class="discord-btn" href="https://discord.com/users/1401784659452493844" target="_blank" rel="noopener">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord</span>
+            </a>
+
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        
+        
+        
+        <section class="hero" id="home">
+            <div class="container hero-container">
+                
+                <div class="status-pill animate-fade-in">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text" data-i18n="hero_status">Roblox: Operational &amp; Undetected • UNC 99% • sUNC 98% • Level 8</span>
+                </div>
+
+                <h1 class="hero-title animate-slide-up">
+                    <span data-i18n="hero_title_1">Run Your Roblox Scripts.</span><br>
+                    <span class="gradient-text" data-i18n="hero_title_2">Fast, Clean & Crash-Free.</span>
+                </h1>
+
+                <p class="hero-subtitle animate-slide-up" data-i18n="hero_desc">
+                    Say goodbye to laggy injectors, broken syntax, and endless ad-links. NovaX V2 gives you a smooth, VS Code-like experience with 99% UNC support and a built-in Script Hub.
+                </p>
+
+                <div class="hero-buttons animate-slide-up">
+                    <a href="https://linkvertise.com/7112555/TNk09WKFUKsr?o=sharing" class="btn btn-primary btn-glow" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-download"></i>
+                        <span data-i18n="btn_download">Get NovaX V2 Free</span>
+                    </a>
+
+                    <a href="novaxweb.html" class="btn btn-glass" target="_blank">
+                        <i class="fa-solid fa-code"></i>
+                        <span data-i18n="btn_webstudio">NovaX Web Studio</span>
+                    </a>
+
+                    <a href="https://discord.com/users/1401784659452493844" class="btn btn-glass" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-discord"></i>
+                        <span data-i18n="btn_discord">Join our Discord</span>
+                    </a>
+                </div>
+
+                
+                <div class="hero-micro-info animate-slide-up">
+                    <span><i class="fa-solid fa-shield-halved text-success"></i> <span data-i18n="micro_safe">100% Clean & Safe</span></span>
+                    <span><i class="fa-solid fa-desktop text-accent"></i> Windows 10 / 11</span>
+                    <span><i class="fa-solid fa-bolt text-amber"></i> <span data-i18n="micro_instant">Instant Attachment</span></span>
+                </div>
+
+                
+                
+                
+                <div class="window-preview animate-scale-up" id="windowPreview">
+                    <div class="window-glow"></div>
+                    <div class="mockup-window">
+                        
+                        <div class="mockup-titlebar">
+                            <div class="mockup-logo">
+                                <img src="novax_logo.png" alt="NovaX" style="width: 20px; height: 20px; border-radius: 5px; margin-right: 7px; vertical-align: middle; box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);">
+                                <span class="mockup-logo-title">Nova<span>X</span></span>
+                                <span class="mockup-badge">v2.3.5</span>
+                                <span class="mockup-status"><span class="mockup-status-dot"></span> <span data-i18n="mockup_status">Connected to Roblox</span></span>
+                            </div>
+                            <div class="mockup-controls">
+                                <span class="btn-ctrl"><i class="fa-brands fa-discord"></i> Discord</span>
+                                <span class="btn-ctrl"><i class="fa-solid fa-globe"></i> Website</span>
+                                <div class="win-btn-group">
+                                    <span class="win-btn">-</span>
+                                    <span class="win-btn">?</span>
+                                    <span class="win-btn win-close"><i class="fa-solid fa-xmark"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mockup-body">
+                            <div class="mockup-sidebar">
+                                <span class="mockup-sidebar-header" data-i18n="sidebar_nav">NAVIGATION</span>
+                                <div class="mockup-nav-item" data-tab="dashboard"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Dashboard</span></div>
+                                <div class="mockup-nav-item active" data-tab="editor"><i class="fa-solid fa-code"></i> <span data-i18n="mockup_editor">Editor</span></div>
+                                <div class="mockup-nav-item" data-tab="scripthub"><i class="fa-solid fa-scroll"></i> <span data-i18n="nav_scripthub">Script Hub</span></div>
+                                <div class="mockup-nav-item" data-tab="console"><i class="fa-solid fa-terminal"></i> <span>Console</span></div>
+                                <div class="mockup-nav-item" data-tab="settings"><i class="fa-solid fa-gear"></i> <span data-i18n="mockup_settings">Settings</span></div>
+                                <div class="mockup-nav-item" data-tab="credits"><i class="fa-solid fa-users"></i> <span data-i18n="nav_contributors">Credits</span></div>
+
+                                <div class="mockup-engine-status">
+                                    <span class="eng-title" data-i18n="sidebar_status">ENGINE STATUS</span>
+                                    <span class="eng-pid">RobloxPlayerBeta (Active)</span>
+                                </div>
+                            </div>
+
+                            <div class="mockup-editor-area">
+                                <div class="mockup-tabs">
+                                    <div class="mockup-tab active" data-demo-tab="main">
+                                        <i class="fa-solid fa-file-code"></i> Main.lua <span class="tab-close"><i class="fa-solid fa-xmark"></i></span>
+                                    </div>
+                                    <div class="mockup-tab" data-demo-tab="autofarm">
+                                        <i class="fa-solid fa-file-code"></i> AutoFarm.lua <span class="tab-close"><i class="fa-solid fa-xmark"></i></span>
+                                    </div>
+                                    <div class="mockup-tab" data-demo-tab="esp">
+                                        <i class="fa-solid fa-file-code"></i> UniversalESP.lua <span class="tab-close"><i class="fa-solid fa-xmark"></i></span>
+                                    </div>
+                                    <div class="mockup-tab-add" id="demoAddTab" title="Add Tab">+</div>
+                                </div>
+
+                                
+                                <div class="mockup-code" id="demoCodeArea">
+                                    <div class="line"><span class="ln">1</span><span class="c-comm">-- NovaX V2 — Ultra-Fast Luau Execution Engine</span></div>
+                                    <div class="line"><span class="ln">2</span><span class="c-kw">local</span> <span class="c-var">Players</span> = <span class="c-func">game:GetService</span>(<span class="c-str">"Players"</span>)</div>
+                                    <div class="line"><span class="ln">3</span><span class="c-kw">local</span> <span class="c-var">LocalPlayer</span> = <span class="c-var">Players</span>.<span class="c-var">LocalPlayer</span></div>
+                                    <div class="line"><span class="ln">4</span></div>
+                                    <div class="line"><span class="ln">5</span><span class="c-comm">-- 99% UNC support for drawing, filesystem and hooks</span></div>
+                                    <div class="line"><span class="ln">6</span><span class="c-func">loadstring</span>(<span class="c-func">game:HttpGet</span>(<span class="c-str">"https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"</span>))()</div>
+                                    <div class="line"><span class="ln">7</span><span class="c-func">print</span>(<span class="c-str">"[NovaX] Executed flawlessly on "</span> .. <span class="c-var">LocalPlayer</span>.<span class="c-var">Name</span>)</div>
+                                </div>
+
+                                <div class="mockup-toolbar">
+                                    <div class="mockup-toolbar-left">
+                                        <button class="mockup-btn mockup-btn-exec" id="btnDemoExec">
+                                            <i class="fa-solid fa-play"></i> <span data-i18n="btn_execute">Execute</span>
+                                        </button>
+                                        <button class="mockup-btn mockup-btn-glass" id="btnDemoClear">
+                                            <i class="fa-solid fa-broom"></i> <span data-i18n="btn_clear">Clear</span>
+                                        </button>
+                                    </div>
+                                    <div class="mockup-toolbar-right">
+                                        <button class="mockup-btn mockup-btn-glass" id="btnDemoCopy">
+                                            <i class="fa-solid fa-copy"></i> Copy
+                                        </button>
+                                        <button class="mockup-btn mockup-btn-attach">
+                                            <i class="fa-solid fa-link"></i> <span data-i18n="btn_attached">Attached</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-box reveal">
+                    <div class="stat-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="stat-number"><span class="counter" data-target="99">0</span>%</div>
+                    <div class="stat-label" data-i18n="stat_unc">UNC Compatibility</div>
+                    <div class="stat-sub" data-i18n="stat_unc_sub">Runs complex scripts without errors</div>
+                </div>
+
+                <div class="stat-box reveal">
+                    <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="stat-number">&lt;<span class="counter" data-target="5">0</span>ms</div>
+                    <div class="stat-label" data-i18n="stat_latency">Injection Speed</div>
+                    <div class="stat-sub" data-i18n="stat_latency_sub">Instant memory hook with zero lag</div>
+                </div>
+
+                <div class="stat-box reveal">
+                    <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
+                    <div class="stat-label" data-i18n="stat_scripts">Preloaded Scripts</div>
+                    <div class="stat-sub" data-i18n="stat_scripts_sub">Blox Fruits, Rivals, Fisch & more</div>
+                </div>
+
+                <div class="stat-box reveal">
+                    <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label" data-i18n="stat_free">Free & Open Access</div>
+                    <div class="stat-sub" data-i18n="stat_free_sub">No paywalls or hidden catches</div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="features_tag">DESIGNED FOR PLAYERS</span>
+                    <h2 class="section-title" data-i18n="features_title">Everything You Need in One Clean App</h2>
+                    <p class="section-desc" data-i18n="features_desc">Built by scripters who got tired of buggy software. We focused on making NovaX fast, reliable, and a joy to use.</p>
+                </div>
+
+                <div class="features-grid">
+                    
+                    <div class="feature-card reveal">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 data-i18n="feat_1_title">Monaco Editor (Just like VS Code)</h3>
+                        <p data-i18n="feat_1_desc">Enjoy full Luau syntax highlighting, smart function autocompletion, code folding, and multi-tabs so you never lose your scripts.</p>
+                    </div>
+
+                    
+                    <div class="feature-card reveal">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </div>
+                        <h3 data-i18n="feat_2_title">Built-In Script Hub & Search</h3>
+                        <p data-i18n="feat_2_desc">Search thousands of verified scripts online via ScriptBlox. Keyless scripts are clearly labeled so you know before you start.</p>
+                    </div>
+
+                    
+                    <div class="feature-card reveal">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <h3 data-i18n="feat_3_title">Speaks Your Language</h3>
+                        <p data-i18n="feat_3_desc">Switch seamlessly between English, Spanish, and Brazilian Portuguese in real time without needing to restart the app.</p>
+                    </div>
+
+                    
+                    <div class="feature-card reveal">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3 data-i18n="feat_4_title">FPS Unlocker & Auto-Connect</h3>
+                        <p data-i18n="feat_4_desc">Break past the standard 60 FPS cap for ultra-smooth gameplay, with automatic attachment the moment Roblox opens.</p>
+                    </div>
+
+                    
+                    <div class="feature-card reveal">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 data-i18n="feat_5_title">8 Gorgeous Custom Themes</h3>
+                        <p data-i18n="feat_5_desc">Match your setup with Electric Blue NovaX, Pure OLED Black (high contrast), Cyberpunk Neon Purple, or Deep Midnight Ocean.</p>
+                    </div>
+
+                    
+                    <div class="feature-card reveal">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 data-i18n="feat_6_title">Works with Standard & Bloxstrap</h3>
+                        <p data-i18n="feat_6_desc">Universal player detection recognizes your active Roblox username across the official client and Bloxstrap automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="scripthub-section" id="scripthub">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="hub_tag">COMMUNITY FAVORITES</span>
+                    <h2 class="section-title" data-i18n="hub_title">Popular Scripts Ready to Run</h2>
+                    <p class="section-desc" data-i18n="hub_desc">Click "Load in Preview" on any script below to see it live inside the NovaX simulator above!</p>
+                </div>
+
+                <div class="script-grid">
+                    <div class="script-card reveal">
+                        <div class="script-card-header">
+                            <span class="game-badge">Universal Admin</span>
+                            <span class="key-badge keyless"><i class="fa-solid fa-lock-open"></i> Keyless</span>
+                        </div>
+                        <h4>Infinite Yield FE</h4>
+                        <p>The ultimate admin tool with 200+ commands: fly, noclip, esp, speed, and player utilities.</p>
+                        <div class="script-card-footer">
+                            <span><i class="fa-solid fa-fire text-accent"></i> 1.2M+ Runs</span>
+                            <div class="script-card-btns">
+                                <button class="script-run-demo" data-script-id="0"><i class="fa-solid fa-play"></i> <span data-i18n="btn_load_preview">Preview</span></button>
+                                <a class="script-studio-link" href="novaxweb.html?script=0" target="_blank" title="Edit in Web Studio"><i class="fa-solid fa-code"></i> Studio</a>
+                                <a class="script-novax-link" href="novax://load?url=https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source&amp;title=InfiniteYield" title="Open in NovaX App"><i class="fa-solid fa-bolt"></i> NovaX</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="script-card reveal">
+                        <div class="script-card-header">
+                            <span class="game-badge">Blox Fruits</span>
+                            <span class="key-badge keyless"><i class="fa-solid fa-lock-open"></i> Keyless</span>
+                        </div>
+                        <h4>Redz Hub Blox Fruits</h4>
+                        <p>Auto-farm mastery &amp; levels, sea events, raid auto-win, fruit sniper, and auto-stats.</p>
+                        <div class="script-card-footer">
+                            <span><i class="fa-solid fa-fire text-accent"></i> 890K Runs</span>
+                            <div class="script-card-btns">
+                                <button class="script-run-demo" data-script-id="1"><i class="fa-solid fa-play"></i> <span data-i18n="btn_load_preview">Preview</span></button>
+                                <a class="script-studio-link" href="novaxweb.html?script=1" target="_blank" title="Edit in Web Studio"><i class="fa-solid fa-code"></i> Studio</a>
+                                <a class="script-novax-link" href="novax://load?url=https://raw.githubusercontent.com/realredz/BloxFruits/main/Source.lua&amp;title=RedzHub_BloxFruits" title="Open in NovaX App"><i class="fa-solid fa-bolt"></i> NovaX</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="script-card reveal">
+                        <div class="script-card-header">
+                            <span class="game-badge">Rivals</span>
+                            <span class="key-badge keyless"><i class="fa-solid fa-lock-open"></i> Keyless</span>
+                        </div>
+                        <h4>Rivals Sheeshable Hub</h4>
+                        <p>Silent aim, smooth aimbot, hitbox expander, full ESP boxes, and weapon skin unlocker.</p>
+                        <div class="script-card-footer">
+                            <span><i class="fa-solid fa-fire text-accent"></i> 450K Runs</span>
+                            <div class="script-card-btns">
+                                <button class="script-run-demo" data-script-id="2"><i class="fa-solid fa-play"></i> <span data-i18n="btn_load_preview">Preview</span></button>
+                                <a class="script-studio-link" href="novaxweb.html?script=2" target="_blank" title="Edit in Web Studio"><i class="fa-solid fa-code"></i> Studio</a>
+                                <a class="script-novax-link" href="novax://load?url=https://raw.githubusercontent.com/Sheeshable/Rivals/main/hub.lua&amp;title=Rivals_Sheeshable" title="Open in NovaX App"><i class="fa-solid fa-bolt"></i> NovaX</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="script-card reveal">
+                        <div class="script-card-header">
+                            <span class="game-badge">Fisch</span>
+                            <span class="key-badge keyless"><i class="fa-solid fa-lock-open"></i> Keyless</span>
+                        </div>
+                        <h4>Fisch Speed Hub X</h4>
+                        <p>Auto-catch perfect fish, instant bite, auto-sell, zone teleport, and infinite stamina.</p>
+                        <div class="script-card-footer">
+                            <span><i class="fa-solid fa-fire text-accent"></i> 320K Runs</span>
+                            <div class="script-card-btns">
+                                <button class="script-run-demo" data-script-id="3"><i class="fa-solid fa-play"></i> <span data-i18n="btn_load_preview">Preview</span></button>
+                                <a class="script-studio-link" href="novaxweb.html?script=3" target="_blank" title="Edit in Web Studio"><i class="fa-solid fa-code"></i> Studio</a>
+                                <a class="script-novax-link" href="novax://load?url=https://raw.githubusercontent.com/SpeedHubX/Fisch/main/Source.lua&amp;title=Fisch_SpeedHub" title="Open in NovaX App"><i class="fa-solid fa-bolt"></i> NovaX</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="script-card reveal">
+                        <div class="script-card-header">
+                            <span class="game-badge">Universal Inspector</span>
+                            <span class="key-badge keyless"><i class="fa-solid fa-lock-open"></i> Keyless</span>
+                        </div>
+                        <h4>Dex Explorer V4</h4>
+                        <p>Inspect in-game instances, scripts, remote events, and datamodel hierarchy in real time.</p>
+                        <div class="script-card-footer">
+                            <span><i class="fa-solid fa-fire text-accent"></i> 950K Runs</span>
+                            <div class="script-card-btns">
+                                <button class="script-run-demo" data-script-id="4"><i class="fa-solid fa-play"></i> <span data-i18n="btn_load_preview">Preview</span></button>
+                                <a class="script-studio-link" href="novaxweb.html?script=4" target="_blank" title="Edit in Web Studio"><i class="fa-solid fa-code"></i> Studio</a>
+                                <a class="script-novax-link" href="novax://load?url=https://raw.githubusercontent.com/infyiff/backup/main/dex.lua&amp;title=DexExplorer" title="Open in NovaX App"><i class="fa-solid fa-bolt"></i> NovaX</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="script-card reveal">
+                        <div class="script-card-header">
+                            <span class="game-badge">Blade Ball</span>
+                            <span class="key-badge key"><i class="fa-solid fa-key"></i> Key</span>
+                        </div>
+                        <h4>Blade Ball Auto-Parry Hub</h4>
+                        <p>Frame-perfect curve auto-parry, target prediction lock, visual spam, and custom esp.</p>
+                        <div class="script-card-footer">
+                            <span><i class="fa-solid fa-fire text-accent"></i> 580K Runs</span>
+                            <div class="script-card-btns">
+                                <button class="script-run-demo" data-script-id="5"><i class="fa-solid fa-play"></i> <span data-i18n="btn_load_preview">Preview</span></button>
+                                <a class="script-studio-link" href="novaxweb.html?script=5" target="_blank" title="Edit in Web Studio"><i class="fa-solid fa-code"></i> Studio</a>
+                                <a class="script-novax-link" href="novax://load?url=https://raw.githubusercontent.com/FFJ1/Roblox-Exploits/main/scripts/BladeBall.lua&amp;title=BladeBall_AutoParry" title="Open in NovaX App"><i class="fa-solid fa-bolt"></i> NovaX</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tools-section" id="tools">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="tools_tag">FREE WEB TOOLS</span>
+                    <h2 class="section-title" data-i18n="tools_title">Luau Developer &amp; Player Utilities</h2>
+                    <p class="section-desc" data-i18n="tools_desc">Format messy scripts, minify payloads, and generate 1-click loadstrings instantly in your browser.</p>
+                </div>
+
+                <div class="tools-grid">
+                    
+                    <div class="tool-card reveal">
+                        <div class="tool-card-header">
+                            <div class="tool-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div>
+                                <h3 data-i18n="tool_beautifier_title">Luau Beautifier &amp; Formatter</h3>
+                                <p data-i18n="tool_beautifier_sub">Fix indentation, clean syntax, or compress your Luau scripts in real time.</p>
+                            </div>
+                        </div>
+                        <div class="tool-body">
+                            <textarea id="toolLuauInput" class="tool-textarea" placeholder="-- Paste messy Luau or Lua code here..." spellcheck="false"></textarea>
+                            <div class="tool-actions">
+                                <button class="btn btn-sm btn-primary" id="btnBeautifyLuau"><i class="fa-solid fa-code"></i> <span data-i18n="btn_format_code">Format Code</span></button>
+                                <button class="btn btn-sm btn-glass" id="btnMinifyLuau"><i class="fa-solid fa-compress"></i> <span data-i18n="btn_minify_code">Minify</span></button>
+                                <button class="btn btn-sm btn-glass" id="btnClearLuau"><i class="fa-solid fa-trash"></i> <span data-i18n="btn_clear">Clear</span></button>
+                                <button class="btn btn-sm btn-glass" id="btnCopyLuauFormatted"><i class="fa-solid fa-copy"></i> <span data-i18n="btn_copy">Copy</span></button>
+                            </div>
+                            <div class="tool-status" id="toolLuauStatus"><i class="fa-solid fa-circle-check text-emerald"></i> Ready to format</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="tool-card reveal">
+                        <div class="tool-card-header">
+                            <div class="tool-icon"><i class="fa-solid fa-link"></i></div>
+                            <div>
+                                <h3 data-i18n="tool_loadstring_title">Loadstring Generator</h3>
+                                <p data-i18n="tool_loadstring_sub">Convert raw GitHub / Pastebin URLs into executable 1-line loadstrings.</p>
+                            </div>
+                        </div>
+                        <div class="tool-body">
+                            <label class="tool-label" data-i18n="tool_url_label">Raw Script URL (GitHub / Pastebin):</label>
+                            <input type="url" id="toolLoadstringUrl" class="tool-input" placeholder="https://raw.githubusercontent.com/user/repo/main/script.lua" />
+                            
+                            <label class="tool-label" data-i18n="tool_mode_label">Execution Method:</label>
+                            <div class="tool-radio-group">
+                                <label class="radio-label"><input type="radio" name="lsMode" value="httpget" checked> <span>Standard (game:HttpGet)</span></label>
+                                <label class="radio-label"><input type="radio" name="lsMode" value="pcall"> <span>Safe (pcall protected)</span></label>
+                            </div>
+
+                            <label class="tool-label" data-i18n="tool_output_label">Generated Output:</label>
+                            <div class="tool-output-box">
+                                <code id="toolLoadstringOutput">loadstring(game:HttpGet("https://raw.githubusercontent.com/..."))()</code>
+                                <button class="btn-copy-mini" id="btnCopyLoadstring" title="Copy Loadstring"><i class="fa-solid fa-copy"></i></button>
+                            </div>
+
+                            <div class="tool-actions" style="margin-top:12px;">
+                                <button class="btn btn-sm btn-primary" id="btnGenerateLoadstring"><i class="fa-solid fa-bolt"></i> <span data-i18n="btn_generate">Generate</span></button>
+                                <a class="btn btn-sm btn-glass" id="btnOpenLoadstringNovax" href="#" title="Open in NovaX App"><i class="fa-solid fa-rocket"></i> <span data-i18n="btn_open_in_novax">Open in NovaX</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="docs-section" id="docs">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="docs_tag">ARCHITECTURE &amp; API</span>
+                    <h2 class="section-title" data-i18n="docs_title">How NovaX Works &amp; 99% UNC Reference</h2>
+                    <p class="section-desc" data-i18n="docs_desc">Explore NovaX's lightweight multi-process design, robust sandbox, and comprehensive Luau API cheat sheet.</p>
+                </div>
+
+                <div class="arch-grid reveal">
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4 data-i18n="arch_1_title">Safe Memory Bridge</h4>
+                        <p data-i18n="arch_1_desc">NovaX connects via low-latency memory pipelines, executing Luau bytecode without hooking system files or modifying core OS binaries.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-solid fa-code-merge"></i></div>
+                        <h4 data-i18n="arch_2_title">Monaco Luau Runtime</h4>
+                        <p data-i18n="arch_2_desc">Powered by the exact same engine as VS Code, delivering intelligent IntelliSense autocompletion, real-time syntax checking, and zero typing delay.</p>
+                    </div>
+                    <div class="arch-card">
+                        <div class="arch-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h4 data-i18n="arch_3_title">99% UNC Compatibility</h4>
+                        <p data-i18n="arch_3_desc">Fully supports high-level Luau abstractions including Metatable Hooking, Drawing Vector Library, Closure Creation, and File System IO.</p>
+                    </div>
+                </div>
+
+                <div class="unc-box reveal">
+                    <div class="unc-header">
+                        <div class="unc-badge">
+                            <i class="fa-solid fa-circle-check text-green"></i>
+                            <span data-i18n="unc_status_title">90.4% Unified Naming Convention (UNC) Tested</span>
+                        </div>
+                        <div class="unc-score">82 / 83 Tests Passed</div>
+                    </div>
+                    <div class="unc-progress-bar">
+                        <div class="unc-progress-fill" style="width: 90.4%;"></div>
+                    </div>
+
+                    <div class="cheatsheet-grid">
+                        <div class="cheat-item">
+                            <div class="cheat-top">
+                                <code>identifyexecutor()</code>
+                                <span class="cheat-badge">Global</span>
+                            </div>
+                            <p>Returns executor name and version string (<code>"NovaX", "v2.3.5"</code>).</p>
+                        </div>
+                        <div class="cheat-item">
+                            <div class="cheat-top">
+                                <code>getgenv()</code>
+                                <span class="cheat-badge">Environment</span>
+                            </div>
+                            <p>Returns the global environment shared across all executed scripts.</p>
+                        </div>
+                        <div class="cheat-item">
+                            <div class="cheat-top">
+                                <code>Drawing.new(shape)</code>
+                                <span class="cheat-badge">Visuals</span>
+                            </div>
+                            <p>Creates vector overlays: <code>"Line"</code>, <code>"Text"</code>, <code>"Square"</code>, <code>"Circle"</code>, <code>"Triangle"</code>.</p>
+                        </div>
+                        <div class="cheat-item">
+                            <div class="cheat-top">
+                                <code>hookmetamethod(obj, method, fn)</code>
+                                <span class="cheat-badge">Metatable</span>
+                            </div>
+                            <p>Hooks game metamethods like <code>__namecall</code> or <code>__index</code> with full bypass.</p>
+                        </div>
+                        <div class="cheat-item">
+                            <div class="cheat-top">
+                                <code>setclipboard(text)</code>
+                                <span class="cheat-badge">Utility</span>
+                            </div>
+                            <p>Copies string directly into the Windows OS clipboard.</p>
+                        </div>
+                        <div class="cheat-item">
+                            <div class="cheat-top">
+                                <code>request(options)</code>
+                                <span class="cheat-badge">Networking</span>
+                            </div>
+                            <p>Performs secure HTTP GET, POST, or Webhook requests asynchronously.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="compare-section" id="compare">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="compare_tag">CLEAR COMPARISON</span>
+                    <h2 class="section-title" data-i18n="compare_title">Why Players are Switching to NovaX V2</h2>
+                    <p class="section-desc" data-i18n="compare_desc">See how NovaX stacks up against common alternatives.</p>
+                </div>
+
+                <div class="table-wrapper reveal">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="table_feature">Feature / Quality</th>
+                                <th class="highlight-col"><i class="fa-solid fa-bolt" style="color: var(--cyan); margin-right: 6px;"></i>NovaX V2</th>
+                                <th data-i18n="table_others">Other Free Tools</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fa-solid fa-circle-check text-accent"></i> UNC Compatibility Score</td>
+                                <td class="highlight-col"><strong class="badge-pill">99% Verified</strong></td>
+                                <td>70% - 85%</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-circle-check text-accent"></i> Local Monaco Editor</td>
+                                <td class="highlight-col"><i class="fa-solid fa-check text-success"></i> Full Local Engine</td>
+                                <td><i class="fa-solid fa-xmark text-danger"></i> Plain Textbox / Cloud Lag</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-circle-check text-accent"></i> Cloud Script Search</td>
+                                <td class="highlight-col"><i class="fa-solid fa-check text-success"></i> Built-In ScriptBlox</td>
+                                <td><i class="fa-solid fa-xmark text-danger"></i> Manual Copy-Paste</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-circle-check text-accent"></i> Multi-Language Support</td>
+                                <td class="highlight-col"><i class="fa-solid fa-check text-success"></i> EN, ES, PT-BR</td>
+                                <td><i class="fa-solid fa-xmark text-danger"></i> English Only</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-circle-check text-accent"></i> Built-in FPS Unlocker</td>
+                                <td class="highlight-col"><i class="fa-solid fa-check text-success"></i> 1-Click Uncap</td>
+                                <td><i class="fa-solid fa-xmark text-danger"></i> Requires External Tools</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fa-solid fa-circle-check text-accent"></i> Auto-Attach on Game Start</td>
+                                <td class="highlight-col"><i class="fa-solid fa-check text-success"></i> Automatic & Instant</td>
+                                <td><i class="fa-solid fa-xmark text-danger"></i> Manual Attach</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="faq_tag">HAVE QUESTIONS?</span>
+                    <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+                    <p class="section-desc" data-i18n="faq_desc">Clear, honest answers to what you need to know.</p>
+                </div>
+
+                <div class="faq-accordion reveal">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span data-i18n="faq_1_q">Is NovaX V2 really 100% free?</span>
+                            <i class="fa-solid fa-plus faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_1_a">Yes, absolutely. NovaX V2 is completely free with all features unlocked — including the Monaco editor, 99% UNC capability, FPS unlocker, and Script Hub.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span data-i18n="faq_2_q">Why does Windows Defender or Antivirus flag NovaX?</span>
+                            <i class="fa-solid fa-plus faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_2_a">Because executors inject script code into the game process's memory to run Luau scripts, antivirus software automatically flags any injector tool generically as "GameHack" or "Injector". This is a common false positive. Simply add the NovaX folder to your antivirus exclusions.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span data-i18n="faq_3_q">Does NovaX work with Bloxstrap and Windows 10/11?</span>
+                            <i class="fa-solid fa-plus faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_3_a">Yes! NovaX was built to support standard Roblox and Bloxstrap seamlessly. It detects your game and profile automatically.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span data-i18n="faq_4_q">How do I change the language in NovaX?</span>
+                            <i class="fa-solid fa-plus faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-i18n="faq_4_a">Inside the NovaX app, go to the Settings tab and pick your language (English, Spanish, or Brazilian Portuguese). All buttons, status labels, and descriptions change immediately!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+                                <!-- ============================================ -->
+        <!-- CHANGELOG SECTION -->
+        <!-- ============================================ -->
+        <section class="docs-section" id="changelog" style="padding-top: 40px;">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="changelog_tag"><i class="fa-solid fa-bolt text-accent"></i> WHAT'S NEW</span>
+                    <h2 class="section-title" data-i18n="changelog_title">NovaX V2.3.5 Official Changelog</h2>
+                    <p class="section-desc" data-i18n="changelog_desc">Discover the newest features, performance enhancements, and engine optimizations in version 2.3.5.</p>
+                </div>
+
+                <div class="docs-grid" style="grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; gap: 24px;">
+                    <!-- Release Card v2.3.5 (CURRENT) -->
+                    <div class="doc-card changelog-card reveal">
+                        <!-- Release Header Banner -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid rgba(38, 132, 255, 0.2);">
+                            <div style="display: flex; align-items: center; gap: 14px;">
+                                <div style="width: 48px; height: 48px; border-radius: 14px; background: rgba(38, 132, 255, 0.15); border: 1.5px solid var(--cyan); display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 22px; box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <h3 style="font-size: 21px; font-weight: 800; margin: 0; color: #fff;" data-i18n="cl_v235_title">NovaX Release v2.3.5</h3>
+                                        <span style="font-size: 11px; background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid #22c55e; padding: 2px 8px; border-radius: 12px; font-weight: 700;" data-i18n="cl_v235_badge">STABLE</span>
+                                    </div>
+                                    <span style="font-size: 12.5px; color: var(--text-muted);" data-i18n="cl_v235_subtitle">Build 2026.09 &bull; Quality &amp; Usability Update</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="cheat-badge" style="background: linear-gradient(135deg, #2684ff, #38bdf8); color: #fff; font-weight: 800; padding: 7px 16px; border-radius: 20px; font-size: 12px; letter-spacing: 0.5px; box-shadow: 0 0 20px rgba(38, 132, 255, 0.5);" data-i18n="cl_v235_status">CURRENT</span>
+                            </div>
+                        </div>
+
+                        <!-- Changelog Items List -->
+                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                            <!-- 1. Automatic Updates -->
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_v235_feat_1_title">Automatic Updates</h4>
+                                        <span style="font-size: 10.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">UPDATER</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_v235_feat_1_desc">NovaX can now automatically detect, securely download, validate and apply new versions while preserving the current installation if an update fails.</p>
+                                </div>
+                            </div>
+
+                            <!-- 2. Safe User Data Preservation -->
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); display: flex; align-items: center; justify-content: center; color: #22c55e; font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_v235_feat_2_title">Safe User Data Preservation</h4>
+                                        <span style="font-size: 10.5px; color: #22c55e; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">CORE</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_v235_feat_2_desc">Saved tabs, scripts, settings and workspace data are preserved across updates, including upgrades from previous NovaX versions.</p>
+                                </div>
+                            </div>
+
+                            <!-- 3. Welcome Experience -->
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); display: flex; align-items: center; justify-content: center; color: #a855f7; font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-hand-sparkles"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_v235_feat_3_title">Welcome Experience</h4>
+                                        <span style="font-size: 10.5px; color: #a855f7; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">EXPERIENCE</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_v235_feat_3_desc">Added a new first-run Welcome experience for genuinely fresh installations, with persistent completion state and a "Show Welcome Again" option.</p>
+                                </div>
+                            </div>
+
+                            <!-- 4. Improved Console -->
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); display: flex; align-items: center; justify-content: center; color: #f59e0b; font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-terminal"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_v235_feat_4_title">Improved Console</h4>
+                                        <span style="font-size: 10.5px; color: #f59e0b; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">CONSOLE</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_v235_feat_4_desc">Added timestamps, Info/Warning/Error levels, filters, search, copy, clear, auto-scroll and bounded console history.</p>
+                                </div>
+                            </div>
+
+                            <!-- 5. Stability & Interface Improvements -->
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-gauge-high"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_v235_feat_5_title">Stability &amp; Interface Improvements</h4>
+                                        <span style="font-size: 10.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">STABILITY</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_v235_feat_5_desc">Improved application reliability, update behavior and overall interface consistency.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Release Card v2.3.0 (PREVIOUS) -->
+                    <div class="doc-card changelog-card reveal">
+                        <!-- Release Header Banner -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid rgba(38, 132, 255, 0.2);">
+                            <div style="display: flex; align-items: center; gap: 14px;">
+                                <div style="width: 48px; height: 48px; border-radius: 14px; background: rgba(38, 132, 255, 0.15); border: 1.5px solid var(--cyan); display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 22px; box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <h3 style="font-size: 21px; font-weight: 800; margin: 0; color: #fff;" data-i18n="cl_v230_title">NovaX Release v2.3.0</h3>
+                                        <span style="font-size: 11px; background: rgba(100, 116, 139, 0.15); color: #94a3b8; border: 1px solid #475569; padding: 2px 8px; border-radius: 12px; font-weight: 700;" data-i18n="cl_v230_badge">PREVIOUS</span>
+                                    </div>
+                                    <span style="font-size: 12.5px; color: var(--text-muted);" data-i18n="cl_v230_subtitle">Build 2026.09 &bull; Velocity &amp; Editor Release</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Changelog Items List -->
+                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-font"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_feat_1_title">Velocity API Migration &amp; Improved Compatibility</h4>
+                                        <span style="font-size: 10.5px; color: var(--cyan); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">EDITOR</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_feat_1_desc">Migrated NovaX from the legacy API to the new Velocity provider. Injection reliability and script execution stability are significantly improved.</p>
+                                </div>
+                            </div>
+
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); display: flex; align-items: center; justify-content: center; color: #22c55e; font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-table-columns"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_feat_2_title">Script Compatibility &amp; 99% UNC / 98% sUNC</h4>
+                                        <span style="font-size: 10.5px; color: #22c55e; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">UI</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_feat_2_desc">Updated compatibility rating to 99% UNC and 98% sUNC. Improved provider state handling and script execution success rate across supported games.</p>
+                                </div>
+                            </div>
+
+                            <div class="changelog-item">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); display: flex; align-items: center; justify-content: center; color: #a855f7; font-size: 16px; flex-shrink: 0;">
+                                    <i class="fa-brands fa-discord"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
+                                        <h4 style="font-size: 14.5px; font-weight: 700; color: #fff; margin: 0;" data-i18n="cl_feat_3_title">Provider Integration &amp; General Stability</h4>
+                                        <span style="font-size: 10.5px; color: #a855f7; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.2); padding: 2px 8px; border-radius: 10px; font-weight: 600;">SETTINGS</span>
+                                    </div>
+                                    <p style="font-size: 13px; color: #94a3b8; margin: 0; line-height: 1.55;" data-i18n="cl_feat_3_desc">Improved Velocity API integration, session lifecycle management, and general injection reliability. General stability improvements across the injection pipeline.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="download">
+            <div class="container">
+                <div class="cta-card reveal">
+                    <div class="cta-glow"></div>
+                    <div class="cta-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h2 data-i18n="cta_title">Ready to Experience Smoother Scripting?</h2>
+                    <p data-i18n="cta_desc">Download NovaX V2 now and jump into your favorite games with zero hassle.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="https://linkvertise.com/7112555/TNk09WKFUKsr?o=sharing" class="btn btn-primary btn-glow" target="_blank" rel="noopener">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-i18n="btn_download">Download NovaX V2.3.5</span>
+                        </a>
+                        <a href="https://discord.com/users/1401784659452493844" class="btn btn-glass" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-discord"></i>
+                            <span data-i18n="btn_discord">Join Community</span>
+                        </a>
+                    </div>
+
+                    <div class="cta-specs">
+                        <span><i class="fa-brands fa-windows"></i> Windows 10/11</span>
+                        <span><i class="fa-solid fa-tag"></i> Version 2.3.5 (Latest)</span>
+                        <span><i class="fa-solid fa-file-zipper"></i> ~12.4 MB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section class="contributors-section" id="contributors">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="team_tag">DEVELOPMENT</span>
+                    <h2 class="section-title" data-i18n="team_title">Meet the Team Behind NovaX</h2>
+                    <p class="section-desc" data-i18n="team_desc">Passionate developers and designers building the best tools for the community.</p>
+                </div>
+
+                <div class="contributors-grid">
+                    <div class="contributor-card reveal">
+                        <div class="contributor-avatar">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3>jwzzk</h3>
+                        <span class="role" data-i18n="role_founder">Founder & Lead Developer</span>
+                    </div>
+
+                    <div class="contributor-card reveal">
+                        <div class="contributor-avatar">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3>NovaX Team</h3>
+                        <span class="role" data-i18n="role_team">Design & Interface</span>
+                    </div>
+
+                    <div class="contributor-card reveal">
+                        <div class="contributor-avatar">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3>Community</h3>
+                        <span class="role" data-i18n="role_community">Support & Testing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    
+    
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="novax_logo.png" alt="NovaX" style="width: 26px; height: 26px; border-radius: 6px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);">
+                    <span>Nova<span class="highlight">X</span></span>
+                </div>
+                <p data-i18n="footer_copyright">&copy; 2026 NovaX V2. Built with precision for Roblox enthusiasts worldwide.</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://discord.com/users/1401784659452493844" target="_blank" rel="noopener" aria-label="Discord">
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+                <a href="https://github.com/cap569" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" aria-label="X Twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <button class="back-top" id="backTop" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+

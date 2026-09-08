@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+
+Bootstrapper_Publish/
+boot_publish/
+NovaX_Publish/
+publish_temp/
+
+*.log
+*.tmp
+*.user
+*.suo

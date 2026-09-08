@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "^/downloads/NovaX_Setup\\.exe$",
+      "dest": "/api/download?file=setup"
+    },
+    {
+      "src": "^/downloads/NovaX_Latest\\.zip$",
+      "dest": "/api/download?file=zip"
+    },
+    {
+      "src": "^/NovaX_Setup\\.exe$",
+      "dest": "/api/download?file=setup"
+    },
+    {
+      "src": "^/NovaX_Latest\\.zip$",
+      "dest": "/api/download?file=zip"
+    },
+    {
+      "src": "^/download$",
+      "dest": "/download.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, nosnippet"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

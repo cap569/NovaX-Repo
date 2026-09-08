@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaX Monaco Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #030712;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        #editor-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(38, 132, 255, 0.25);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(38, 132, 255, 0.5);
+        }
+        .monaco-editor, .monaco-editor-background, .monaco-editor .inputarea.ime-input {
+            background-color: #030712 !important;
+        }
+        .monaco-editor .margin {
+            background-color: #030712 !important;
+        }
+    </style>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+</head>
+<body>
+    <div id="editor-container"></div>
+
+    <script>
+        var editorInstance = null;
+        var pendingCode = null;
+
+        // Custom Luau/Roblox Autocomplete keywords & snippets
+        const robloxKeywords = [
+            "workspace", "game", "script", "Instance.new", "Vector3.new", "CFrame.new", "Color3.fromRGB", "Color3.new",
+            "task.wait", "task.spawn", "task.delay", "task.defer", "task.cancel",
+            "getgenv", "getrenv", "getreg", "getgc", "getrawmetatable", "setreadonly", "make_readonly", "make_writeable",
+            "hookmetamethod", "hookfunction", "newcclosure", "replaceclosure", "checkcaller", "getcallingscript",
+            "fireclickdetector", "firetouchinterest", "fireproximityprompt", "isrbxactive", "mouse1click", "mouse2click",
+            "loadstring", "setclipboard", "toclipboard", "identifyexecutor", "getexecutorname", "getcustomasset",
+            "rconsoleprint", "rconsolewarn", "rconsoleerror", "rconsoleclear", "rconsolename", "rconsoleinput",
+            "clonefunction", "iscclosure", "islclosure", "getloadedmodules", "getconnections", "firesignal",
+            "Players", "Lighting", "ReplicatedStorage", "ReplicatedFirst", "ServerStorage", "ServerScriptService",
+            "TweenService", "UserInputService", "RunService", "HttpService", "TeleportService", "MarketplaceService",
+            "SoundService", "StarterGui", "StarterPlayer", "StarterPack", "CoreGui", "Debris"
+        ];
+
+        function initEditor() {
+            require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } });
+
+            require(['vs/editor/editor.main'], function () {
+                // Register Custom Luau Monarch Tokens Provider
+                monaco.languages.setMonarchTokensProvider('lua', {
+                    defaultToken: '',
+                    tokenPostfix: '.lua',
+                    keywords: [
+                        'and', 'break', 'do', 'else', 'elseif', 'end', 'false', 'for',
+                        'function', 'if', 'in', 'local', 'nil', 'not', 'or', 'repeat',
+                        'return', 'then', 'true', 'until', 'while', 'continue', 'type', 'export'
+                    ],
+                    brackets: [
+                        { token: 'delimiter.bracket', open: '{', close: '}' },
+                        { token: 'delimiter.array', open: '[', close: ']' },
+                        { token: 'delimiter.parenthesis', open: '(', close: ')' }
+                    ],
+                    operators: [
+                        '+', '-', '*', '/', '%', '^', '#', '==', '~=', '<=', '>=', '<', '>', '=',
+                        ';', ':', ',', '.', '..', '...', '+=', '-=', '*=', '/=', '%=', '^=', '..='
+                    ],
+                    symbols: /[=><!~?:&|+\-*\/\^%#]+/,
+                    escapes: /\\(?:[abfnrtv\\"']|x[0-9A-Fa-f]{1,2}|[0-9]{1,3})/,
+                    tokenizer: {
+                        root: [
+                            [/[a-zA-Z_]\w*/, {
+                                cases: {
+                                    '@keywords': 'keyword',
+                                    'true': 'constant.language.boolean',
+                                    'false': 'constant.language.boolean',
+                                    'nil': 'constant.language.nil',
+                                    '@default': 'identifier'
+                                }
+                            }],
+                            { include: '@whitespace' },
+                            [/(?:\d*\.\d+|\d+)(?:[eE][+-]?\d+)?/, 'number'],
+                            [/[{}()\[\]]/, '@brackets'],
+                            [/@symbols/, {
+                                cases: {
+                                    '@operators': 'operator',
+                                    '@default': ''
+                                }
+                            }],
+                            [/"([^"\\]|\\.)*$/, 'string.invalid'],
+                            [/'([^'\\]|\\.)*$/, 'string.invalid'],
+                            [/"/, 'string', '@string_double'],
+                            [/'/, 'string', '@string_single'],
+                            [/\[(=*)\[/, 'string', '@string_multi.$1']
+                        ],
+                        whitespace: [
+                            [/[ \t\r\n]+/, 'white'],
+                            [/--\[(=*)\[/, 'comment', '@comment_multi.$1'],
+                            [/--.*$/, 'comment']
+                        ],
+                        comment_multi: [
+                            [/[^\]]+/, 'comment'],
+                            [/\](=*)\]/, {
+                                cases: {
+                                    '$1==$S2': { token: 'comment', next: '@pop' },
+                                    '@default': 'comment'
+                                }
+                            }],
+                            [/./, 'comment']
+                        ],
+                        string_double: [
+                            [/[^\\"]+/, 'string'],
+                            [/@escapes/, 'string.escape'],
+                            [/\\./, 'string.escape.invalid'],
+                            [/"/, 'string', '@pop']
+                        ],
+                        string_single: [
+                            [/[^\\']+/, 'string'],
+                            [/@escapes/, 'string.escape'],
+                            [/\\./, 'string.escape.invalid'],
+                            [/'/, 'string', '@pop']
+                        ],
+                        string_multi: [
+                            [/[^\]]+/, 'string'],
+                            [/\](=*)\]/, {
+                                cases: {
+                                    '$1==$S2': { token: 'string', next: '@pop' },
+                                    '@default': 'string'
+                                }
+                            }],
+                            [/./, 'string']
+                        ]
+                    }
+                });
+
+                // Register Custom NovaX Dark Theme
+                monaco.editor.defineTheme('NovaXTheme', {
+                    base: 'vs-dark',
+                    inherit: true,
+                    rules: [
+                        { token: '', foreground: 'e2e8f0', background: '030712' },
+                        { token: 'comment', foreground: '64748b', fontStyle: 'italic' },
+                        { token: 'keyword', foreground: '5ca7ff', fontStyle: 'bold' },
+                        { token: 'constant.language', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'constant.language.boolean', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'constant.language.nil', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'number', foreground: 'f59e0b' },
+                        { token: 'string', foreground: '86efac' },
+                        { token: 'string.escape', foreground: '34d399' },
+                        { token: 'identifier', foreground: 'f8fafc' },
+                        { token: 'type', foreground: '8cc4ff' },
+                        { token: 'delimiter', foreground: '94a3b8' },
+                        { token: 'operator', foreground: '38bdf8' }
+                    ],
+                    colors: {
+                        'editor.background': '#030712',
+                        'editor.foreground': '#e2e8f0',
+                        'editor.lineHighlightBackground': '#06142d50',
+                        'editor.selectionBackground': '#2684ff40',
+                        'editor.selectionHighlightBackground': '#2684ff25',
+                        'editorCursor.foreground': '#2684ff',
+                        'editorWhitespace.foreground': '#1e293b',
+                        'editorIndentGuide.background': '#0f172a',
+                        'editorIndentGuide.activeBackground': '#2684ff60',
+                        'editorLineNumber.foreground': '#475569',
+                        'editorLineNumber.activeForeground': '#8cc4ff',
+                        'editorGutter.background': '#030712',
+                        'minimap.background': '#03071280'
+                    }
+                });
+
+                // Register Purple Theme
+                monaco.editor.defineTheme('NovaXPurple', {
+                    base: 'vs-dark',
+                    inherit: true,
+                    rules: [
+                        { token: '', foreground: 'f3e8ff', background: '090314' },
+                        { token: 'comment', foreground: '7e6b8f', fontStyle: 'italic' },
+                        { token: 'keyword', foreground: 'c084fc', fontStyle: 'bold' },
+                        { token: 'constant.language', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'constant.language.boolean', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'constant.language.nil', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'number', foreground: 'fbbf24' },
+                        { token: 'string', foreground: 'a7f3d0' },
+                        { token: 'string.escape', foreground: '34d399' },
+                        { token: 'identifier', foreground: 'faf5ff' },
+                        { token: 'type', foreground: 'e879f9' },
+                        { token: 'delimiter', foreground: 'a855f7' },
+                        { token: 'operator', foreground: 'c084fc' }
+                    ],
+                    colors: {
+                        'editor.background': '#090314',
+                        'editor.foreground': '#f3e8ff',
+                        'editor.lineHighlightBackground': '#1a083350',
+                        'editor.selectionBackground': '#a855f740',
+                        'editorCursor.foreground': '#a855f7'
+                    }
+                });
+
+                // Register OLED Black Theme
+                monaco.editor.defineTheme('NovaXBlack', {
+                    base: 'vs-dark',
+                    inherit: true,
+                    rules: [
+                        { token: '', foreground: 'ffffff', background: '000000' },
+                        { token: 'comment', foreground: '71717a', fontStyle: 'italic' },
+                        { token: 'keyword', foreground: '38bdf8', fontStyle: 'bold' },
+                        { token: 'constant.language', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'constant.language.boolean', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'constant.language.nil', foreground: 'f472b6', fontStyle: 'bold' },
+                        { token: 'number', foreground: 'f59e0b' },
+                        { token: 'string', foreground: '86efac' },
+                        { token: 'string.escape', foreground: '34d399' },
+                        { token: 'identifier', foreground: 'ffffff' },
+                        { token: 'type', foreground: 'e2e8f0' },
+                        { token: 'delimiter', foreground: 'a1a1aa' },
+                        { token: 'operator', foreground: '38bdf8' }
+                    ],
+                    colors: {
+                        'editor.background': '#000000',
+                        'editor.foreground': '#ffffff',
+                        'editor.lineHighlightBackground': '#111111',
+                        'editor.selectionBackground': '#333333',
+                        'editorCursor.foreground': '#ffffff'
+                    }
+                });
+
+                // Register Midnight Ocean Theme
+                monaco.editor.defineTheme('NovaXMidnight', {
+                    base: 'vs-dark',
+                    inherit: true,
+                    rules: [
+                        { token: '', foreground: 'e0f2fe', background: '051228' },
+                        { token: 'comment', foreground: '475569', fontStyle: 'italic' },
+                        { token: 'keyword', foreground: '38bdf8', fontStyle: 'bold' },
+                        { token: 'number', foreground: '38bdf8' },
+                        { token: 'string', foreground: '7dd3fc' },
+                        { token: 'identifier', foreground: 'f0f9ff' },
+                        { token: 'type', foreground: '0284c7' }
+                    ],
+                    colors: {
+                        'editor.background': '#051228',
+                        'editor.foreground': '#e0f2fe',
+                        'editor.lineHighlightBackground': '#0c224a50',
+                        'editor.selectionBackground': '#0284c740',
+                        'editorCursor.foreground': '#38bdf8',
+                        'editorWhitespace.foreground': '#0e2b5c',
+                        'editorIndentGuide.background': '#0a1d3d',
+                        'editorIndentGuide.activeBackground': '#38bdf860',
+                        'editorLineNumber.foreground': '#334155',
+                        'editorLineNumber.activeForeground': '#7dd3fc',
+                        'editorGutter.background': '#051228',
+                        'minimap.background': '#05122880'
+                    }
+                });
+
+                // Register Roblox / Luau Autocompletion
+                monaco.languages.registerCompletionItemProvider('lua', {
+                    provideCompletionItems: function (model, position) {
+                        const suggestions = [];
+
+                        robloxKeywords.forEach(function (kw) {
+                            suggestions.push({
+                                label: kw,
+                                kind: monaco.languages.CompletionItemKind.Function,
+                                insertText: kw,
+                                detail: 'Roblox / NovaX API',
+                                documentation: 'NovaX Luau Environment'
+                            });
+                        });
+
+                        suggestions.push({
+                            label: 'game:GetService',
+                            kind: monaco.languages.CompletionItemKind.Snippet,
+                            insertText: 'game:GetService("${1:Players}")',
+                            insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+                            detail: 'GetService Snippet'
+                        });
+
+                        suggestions.push({
+                            label: 'LocalPlayer',
+                            kind: monaco.languages.CompletionItemKind.Snippet,
+                            insertText: 'local Players = game:GetService("Players")\nlocal LocalPlayer = Players.LocalPlayer',
+                            insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+                            detail: 'Get LocalPlayer'
+                        });
+
+                        suggestions.push({
+                            label: 'NovaX Banner',
+                            kind: monaco.languages.CompletionItemKind.Snippet,
+                            insertText: '-- NovaX V2\nprint("Executed with NovaX V2!")',
+                            insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+                            detail: 'NovaX V2 Initial Script'
+                        });
+
+                        return { suggestions: suggestions };
+                    }
+                });
+
+                const defaultContent = pendingCode !== null ? pendingCode : [
+                    '-- NovaX V2',
+                    'print("Welcome to NovaX V2!")',
+                    ''
+                ].join('\n');
+
+                editorInstance = monaco.editor.create(document.getElementById('editor-container'), {
+                    value: defaultContent,
+                    language: 'lua',
+                    theme: 'NovaXTheme',
+                    automaticLayout: true,
+                    fontSize: 14,
+                    fontFamily: '"Fira Code", "Cascadia Code", Consolas, "Courier New", monospace',
+                    fontLigatures: true,
+                    cursorBlinking: 'smooth',
+                    cursorSmoothCaretAnimation: "on",
+                    smoothScrolling: true,
+                    minimap: { enabled: true, renderCharacters: false },
+                    scrollBeyondLastLine: false,
+                    renderWhitespace: 'none',
+                    roundedSelection: true,
+                    renderLineHighlight: 'all',
+                    bracketPairColorization: { enabled: true },
+                    formatOnPaste: true,
+                    formatOnType: true
+                });
+
+                window.editor = editorInstance;
+                window.editorInstance = editorInstance;
+
+                var validationTimer = null;
+
+                function validateLuau() {
+                    if (!editorInstance) return;
+                    var model = editorInstance.getModel();
+                    if (!model) return;
+
+                    var text = model.getValue();
+                    if (!text || !text.trim()) {
+                        monaco.editor.setModelMarkers(model, 'luau_linter', []);
+                        if (window.chrome && window.chrome.webview) {
+                            window.chrome.webview.postMessage(JSON.stringify({ type: 'markers', errors: 0, warnings: 0 }));
+                        }
+                        return;
+                    }
+
+                    var markers = [];
+                    var len = text.length;
+                    var pos = 0;
+                    var line = 1;
+                    var col = 1;
+
+                    var blockStack = [];
+                    var pStack = [];
+
+                    var commonTypos = {
+                        'endd': 'end', 'edn': 'end', 'ned': 'end',
+                        'fucntion': 'function', 'functon': 'function', 'funtion': 'function',
+                        'thne': 'then', 'tehn': 'then',
+                        'whiel': 'while', 'whil': 'while',
+                        'locl': 'local', 'lacal': 'local',
+                        'retrun': 'return', 'retun': 'return', 'reutrn': 'return',
+                        'untill': 'until', 'untl': 'until'
+                    };
+
+                    while (pos < len) {
+                        var ch = text[pos];
+
+                        if (ch === '\n') {
+                            line++;
+                            col = 1;
+                            pos++;
+                            continue;
+                        }
+
+                        if (ch === '\r') {
+                            pos++;
+                            continue;
+                        }
+                        if (ch === ' ' || ch === '\t') {
+                            col++;
+                            pos++;
+                            continue;
+                        }
+
+                        // Comments: -- or --[[ ... ]] or --[=[ ... ]=]
+                        if (ch === '-' && pos + 1 < len && text[pos + 1] === '-') {
+                            pos += 2;
+                            col += 2;
+                            if (pos < len && text[pos] === '[') {
+                                var eqCount = 0;
+                                var p = pos + 1;
+                                while (p < len && text[p] === '=') {
+                                    eqCount++;
+                                    p++;
+                                }
+                                if (p < len && text[p] === '[') {
+                                    pos = p + 1;
+                                    col += (p - pos + 1);
+                                    var closingSeq = ']' + '='.repeat(eqCount) + ']';
+                                    while (pos < len) {
+                                        if (text.substr(pos, closingSeq.length) === closingSeq) {
+                                            pos += closingSeq.length;
+                                            col += closingSeq.length;
+                                            break;
+                                        }
+                                        if (text[pos] === '\n') {
+                                            line++;
+                                            col = 1;
+                                        } else {
+                                            col++;
+                                        }
+                                        pos++;
+                                    }
+                                    continue;
+                                }
+                            }
+                            while (pos < len && text[pos] !== '\n') {
+                                pos++;
+                                col++;
+                            }
+                            continue;
+                        }
+
+                        // Long string [=* [ ... ]=* ]
+                        if (ch === '[') {
+                            var eqCount2 = 0;
+                            var p2 = pos + 1;
+                            while (p2 < len && text[p2] === '=') {
+                                eqCount2++;
+                                p2++;
+                            }
+                            if (p2 < len && text[p2] === '[') {
+                                var strStartLine = line;
+                                var strStartCol = col;
+                                pos = p2 + 1;
+                                col += (p2 - pos + 1);
+                                var closingSeq2 = ']' + '='.repeat(eqCount2) + ']';
+                                var closed = false;
+                                while (pos < len) {
+                                    if (text.substr(pos, closingSeq2.length) === closingSeq2) {
+                                        pos += closingSeq2.length;
+                                        col += closingSeq2.length;
+                                        closed = true;
+                                        break;
+                                    }
+                                    if (text[pos] === '\n') {
+                                        line++;
+                                        col = 1;
+                                    } else {
+                                        col++;
+                                    }
+                                    pos++;
+                                }
+                                if (!closed) {
+                                    markers.push({
+                                        severity: monaco.MarkerSeverity.Error,
+                                        message: "Unclosed multi-line string literal",
+                                        startLineNumber: strStartLine,
+                                        startColumn: strStartCol,
+                                        endLineNumber: strStartLine,
+                                        endColumn: strStartCol + 2 + eqCount2
+                                    });
+                                }
+                                continue;
+                            }
+                        }
+
+                        // Quoted string "..." or '...' or `...`
+                        if (ch === '"' || ch === "'" || ch === '`') {
+                            var quote = ch;
+                            var qStartLine = line;
+                            var qStartCol = col;
+                            pos++;
+                            col++;
+                            var strClosed = false;
+                            while (pos < len) {
+                                var sc = text[pos];
+                                if (sc === '\\') {
+                                    if (pos + 2 < len && text[pos + 1] === '\r' && text[pos + 2] === '\n') {
+                                        pos += 3;
+                                        line++;
+                                        col = 1;
+                                        continue;
+                                    }
+                                    if (pos + 1 < len && text[pos + 1] === '\n') {
+                                        pos += 2;
+                                        line++;
+                                        col = 1;
+                                        continue;
+                                    }
+                                    pos += 2;
+                                    col += 2;
+                                    continue;
+                                }
+                                if (sc === quote) {
+                                    pos++;
+                                    col++;
+                                    strClosed = true;
+                                    break;
+                                }
+                                if (sc === '\n' && quote !== '`') {
+                                    break;
+                                }
+                                if (sc === '\n') {
+                                    line++;
+                                    col = 1;
+                                } else {
+                                    col++;
+                                }
+                                pos++;
+                            }
+                            if (!strClosed) {
+                                markers.push({
+                                    severity: monaco.MarkerSeverity.Error,
+                                    message: "Unterminated string literal",
+                                    startLineNumber: qStartLine,
+                                    startColumn: qStartCol,
+                                    endLineNumber: qStartLine,
+                                    endColumn: qStartCol + 1
+                                });
+                            }
+                            continue;
+                        }
+
+                        // Parentheses and Braces: ( ) { } [ ]
+                        if (ch === '(' || ch === '{' || ch === '[') {
+                            pStack.push({ ch: ch, line: line, col: col });
+                            pos++;
+                            col++;
+                            continue;
+                        }
+                        if (ch === ')' || ch === '}' || ch === ']') {
+                            if (pStack.length === 0) {
+                                markers.push({
+                                    severity: monaco.MarkerSeverity.Error,
+                                    message: "Unexpected closing '" + ch + "'",
+                                    startLineNumber: line,
+                                    startColumn: col,
+                                    endLineNumber: line,
+                                    endColumn: col + 1
+                                });
+                            } else {
+                                var topP = pStack.pop();
+                                if ((topP.ch === '(' && ch !== ')') ||
+                                    (topP.ch === '{' && ch !== '}') ||
+                                    (topP.ch === '[' && ch !== ']')) {
+                                    markers.push({
+                                        severity: monaco.MarkerSeverity.Error,
+                                        message: "Mismatched bracket: expected match for '" + topP.ch + "' but found '" + ch + "'",
+                                        startLineNumber: line,
+                                        startColumn: col,
+                                        endLineNumber: line,
+                                        endColumn: col + 1
+                                    });
+                                }
+                            }
+                            pos++;
+                            col++;
+                            continue;
+                        }
+
+                        // Identifiers & Keywords
+                        if (/[a-zA-Z_]/.test(ch)) {
+                            var startCol = col;
+                            var startLine = line;
+                            var word = '';
+                            while (pos < len && /[a-zA-Z0-9_]/.test(text[pos])) {
+                                word += text[pos];
+                                pos++;
+                                col++;
+                            }
+
+                            // Block Keywords
+                            if (word === 'function') {
+                                blockStack.push({ kw: 'function', line: startLine, col: startCol });
+                            } else if (word === 'if') {
+                                pendingIfCount++;
+                            } else if (word === 'then') {
+                                if (pendingIfCount > 0) {
+                                    pendingIfCount--;
+                                    blockStack.push({ kw: 'if', line: startLine, col: startCol });
+                                }
+                            } else if (word === 'elseif') {
+                                // Lua 'elseif' continues the active if-chain and shares the single 'end'
+                            } else if (word === 'do') {
+                                blockStack.push({ kw: 'do', line: startLine, col: startCol });
+                            } else if (word === 'repeat') {
+                                blockStack.push({ kw: 'repeat', line: startLine, col: startCol });
+                            } else if (word === 'end') {
+                                if (blockStack.length === 0) {
+                                    markers.push({
+                                        severity: monaco.MarkerSeverity.Error,
+                                        message: "Syntax error: unexpected 'end' statement",
+                                        startLineNumber: startLine,
+                                        startColumn: startCol,
+                                        endLineNumber: startLine,
+                                        endColumn: startCol + 3
+                                    });
+                                } else {
+                                    var topB = blockStack[blockStack.length - 1];
+                                    if (topB.kw === 'repeat') {
+                                        markers.push({
+                                            severity: monaco.MarkerSeverity.Error,
+                                            message: "Syntax error: 'repeat' block must be closed with 'until', not 'end'",
+                                            startLineNumber: startLine,
+                                            startColumn: startCol,
+                                            endLineNumber: startLine,
+                                            endColumn: startCol + 3
+                                        });
+                                    } else {
+                                        blockStack.pop();
+                                    }
+                                }
+                            } else if (word === 'until') {
+                                if (blockStack.length === 0 || blockStack[blockStack.length - 1].kw !== 'repeat') {
+                                    markers.push({
+                                        severity: monaco.MarkerSeverity.Error,
+                                        message: "Syntax error: 'until' without matching 'repeat'",
+                                        startLineNumber: startLine,
+                                        startColumn: startCol,
+                                        endLineNumber: startLine,
+                                        endColumn: startCol + 5
+                                    });
+                                } else {
+                                    blockStack.pop();
+                                }
+                            } else {
+                                var lowerWord = word.toLowerCase();
+                                if (commonTypos[lowerWord]) {
+                                    var peekPos = pos;
+                                    while (peekPos < len && (text[peekPos] === ' ' || text[peekPos] === '\t')) peekPos++;
+                                    var nextChar = peekPos < len ? text[peekPos] : '';
+                                    if (nextChar !== '=' && nextChar !== ':' && nextChar !== '.' && nextChar !== ',') {
+                                        markers.push({
+                                            severity: monaco.MarkerSeverity.Error,
+                                            message: "Invalid keyword '" + word + "' (did you mean '" + commonTypos[lowerWord] + "'?)",
+                                            startLineNumber: startLine,
+                                            startColumn: startCol,
+                                            endLineNumber: startLine,
+                                            endColumn: startCol + word.length
+                                        });
+                                    }
+                                }
+                            }
+                            continue;
+                        }
+
+                        // Other characters
+                        pos++;
+                        col++;
+                    }
+
+                    // EOF Unclosed checks
+                    for (var p = 0; p < pStack.length; p++) {
+                        var unclosedP = pStack[p];
+                        markers.push({
+                            severity: monaco.MarkerSeverity.Error,
+                            message: "Unclosed '" + unclosedP.ch + "' opened at line " + unclosedP.line,
+                            startLineNumber: unclosedP.line,
+                            startColumn: unclosedP.col,
+                            endLineNumber: unclosedP.line,
+                            endColumn: unclosedP.col + 1
+                        });
+                    }
+
+                    for (var b = 0; b < blockStack.length; b++) {
+                        var unclosedB = blockStack[b];
+                        markers.push({
+                            severity: monaco.MarkerSeverity.Error,
+                            message: "Missing 'end' to close '" + unclosedB.kw + "' opened at line " + unclosedB.line,
+                            startLineNumber: unclosedB.line,
+                            startColumn: unclosedB.col,
+                            endLineNumber: unclosedB.line,
+                            endColumn: unclosedB.col + unclosedB.kw.length
+                        });
+                    }
+
+                    monaco.editor.setModelMarkers(model, 'luau_linter', markers);
+
+                    var errorsCount = markers.filter(function(m) { return m.severity === monaco.MarkerSeverity.Error; }).length;
+                    var warningsCount = markers.filter(function(m) { return m.severity === monaco.MarkerSeverity.Warning; }).length;
+
+                    if (window.chrome && window.chrome.webview) {
+                        window.chrome.webview.postMessage(JSON.stringify({
+                            type: 'markers',
+                            errors: errorsCount,
+                            warnings: warningsCount
+                        }));
+                    }
+                }
+
+                window.validateLuau = validateLuau;
+
+                function scheduleValidation() {
+                    clearTimeout(validationTimer);
+                    validationTimer = setTimeout(validateLuau, 160);
+                }
+
+                function sendCursorPos() {
+                    if (window.chrome && window.chrome.webview && editorInstance) {
+                        var pos = editorInstance.getPosition();
+                        if (pos) {
+                            window.chrome.webview.postMessage(JSON.stringify({
+                                type: 'cursor',
+                                line: pos.lineNumber,
+                                col: pos.column
+                            }));
+                        }
+                    }
+                }
+
+                function sendContent() {
+                    if (window.chrome && window.chrome.webview && editorInstance) {
+                        var val = editorInstance.getValue();
+                        window.chrome.webview.postMessage(JSON.stringify({
+                            type: 'content',
+                            length: val.length,
+                            text: val
+                        }));
+                    }
+                }
+
+                editorInstance.onDidChangeCursorPosition(function (e) {
+                    sendCursorPos();
+                });
+
+                editorInstance.onDidChangeCursorSelection(function (e) {
+                    sendCursorPos();
+                });
+
+                editorInstance.onMouseDown(function (e) {
+                    setTimeout(sendCursorPos, 10);
+                });
+
+                editorInstance.onDidChangeModelContent(function () {
+                    sendContent();
+                    scheduleValidation();
+                });
+
+                // Apply stored or pending theme
+                var initialTheme = currentThemeName;
+                var initialAccent = currentAccentHex;
+                try {
+                    initialTheme = localStorage.getItem('novax_theme') || initialTheme;
+                    initialAccent = localStorage.getItem('novax_accent') || initialAccent;
+                } catch (e) { }
+                window.setMonacoTheme(initialTheme, initialAccent);
+
+                if (window.chrome && window.chrome.webview) {
+                    window.chrome.webview.postMessage(JSON.stringify({ type: 'editor_ready' }));
+                    sendCursorPos();
+                    sendContent();
+                    scheduleValidation();
+                }
+            });
+        }
+
+        window.getEditorText = function () {
+            if (editorInstance) {
+                return editorInstance.getValue();
+            }
+            return pendingCode || "";
+        };
+
+        window.setEditorText = function (text) {
+            if (editorInstance) {
+                editorInstance.setValue(text);
+                var pos = editorInstance.getPosition();
+                if (pos && window.chrome && window.chrome.webview) {
+                    window.chrome.webview.postMessage(JSON.stringify({
+                        type: 'cursor',
+                        line: pos.lineNumber,
+                        col: pos.column
+                    }));
+                    window.chrome.webview.postMessage(JSON.stringify({
+                        type: 'content',
+                        length: text.length
+                    }));
+                }
+            } else {
+                pendingCode = text;
+            }
+        };
+
+        window.clearEditor = function () {
+            if (editorInstance) {
+                editorInstance.setValue("");
+                if (window.chrome && window.chrome.webview) {
+                    window.chrome.webview.postMessage(JSON.stringify({ type: 'cursor', line: 1, col: 1 }));
+                    window.chrome.webview.postMessage(JSON.stringify({ type: 'content', length: 0 }));
+                }
+            } else {
+                pendingCode = "";
+            }
+        };
+
+        window.setFontSize = function (size) {
+            if (editorInstance) {
+                editorInstance.updateOptions({ fontSize: size });
+            }
+        };
+
+        window.setFontFamily = function (font) {
+            if (editorInstance) {
+                editorInstance.updateOptions({ fontFamily: '"' + font + '", "JetBrains Mono", "Fira Code", Consolas, "Cascadia Code", monospace' });
+            }
+        };
+
+        var currentThemeName = 'novax';
+        var currentAccentHex = '#2684ff';
+
+        function defineDynamicAccentTheme(baseTheme, accentHex) {
+            if (!monaco || !monaco.editor) return;
+            accentHex = accentHex || '#2684ff';
+            if (!accentHex.startsWith('#')) accentHex = '#' + accentHex;
+
+            var bg = '#030712';
+            var fg = '#e2e8f0';
+            var gutterBg = '#030712';
+            var lineHl = accentHex + '15';
+            var selectionBg = accentHex + '35';
+
+            if (baseTheme === 'black' || baseTheme === 'oled') {
+                bg = '#000000';
+                fg = '#ffffff';
+                gutterBg = '#000000';
+                lineHl = '#121214';
+                selectionBg = '#ffffff35';
+                accentHex = '#ffffff';
+            } else if (baseTheme === 'midnight') {
+                bg = '#051228';
+                fg = '#e0f2fe';
+                gutterBg = '#051228';
+            } else if (baseTheme === 'purple' || baseTheme === 'roxo') {
+                bg = '#090314';
+                fg = '#f3e8ff';
+                gutterBg = '#090314';
+                lineHl = '#1a083350';
+                accentHex = '#a855f7';
+                selectionBg = accentHex + '40';
+            } else if (baseTheme === 'emerald' || baseTheme === 'green' || baseTheme === 'matrix') {
+                bg = '#03120c';
+                fg = '#ecfdf5';
+                gutterBg = '#03120c';
+                lineHl = '#064e3b40';
+                selectionBg = '#10b98140';
+                accentHex = '#10b981';
+            } else if (baseTheme === 'crimson' || baseTheme === 'red' || baseTheme === 'blood') {
+                bg = '#140306';
+                fg = '#fef2f2';
+                gutterBg = '#140306';
+                lineHl = '#7f1d1d40';
+                selectionBg = '#ef444440';
+                accentHex = '#ef4444';
+            } else if (baseTheme === 'amber' || baseTheme === 'orange' || baseTheme === 'sunset') {
+                bg = '#140c03';
+                fg = '#fffbeb';
+                gutterBg = '#140c03';
+                lineHl = '#78350f40';
+                selectionBg = '#f59e0b40';
+                accentHex = '#f59e0b';
+            } else if (baseTheme === 'sakura' || baseTheme === 'rose' || baseTheme === 'pink') {
+                bg = '#14030d';
+                fg = '#fff1f2';
+                gutterBg = '#14030d';
+                lineHl = '#88133740';
+                selectionBg = '#f43f5e40';
+                accentHex = '#f43f5e';
+            }
+
+            // Update Scrollbar & DOM styles for dynamic accent
+            var styleEl = document.getElementById('dynamic-accent-style');
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = 'dynamic-accent-style';
+                document.head.appendChild(styleEl);
+            }
+            var scrollThumb = (baseTheme === 'black' || baseTheme === 'oled') ? 'rgba(255, 255, 255, 0.25)' : (accentHex + '40');
+            var scrollThumbHov = (baseTheme === 'black' || baseTheme === 'oled') ? 'rgba(255, 255, 255, 0.5)' : (accentHex + '80');
+            styleEl.innerHTML = 
+                '::-webkit-scrollbar-track { background: ' + bg + ' !important; } ' +
+                '::-webkit-scrollbar-thumb { background: ' + scrollThumb + ' !important; border-radius: 4px; } ' +
+                '::-webkit-scrollbar-thumb:hover { background: ' + scrollThumbHov + ' !important; } ' +
+                'html, body { background-color: ' + bg + ' !important; } ' +
+                '.monaco-editor, .monaco-editor-background, .monaco-editor .inputarea.ime-input { background-color: ' + bg + ' !important; } ' +
+                '.monaco-editor .margin { background-color: ' + gutterBg + ' !important; }';
+
+            var isOled = (baseTheme === 'black' || baseTheme === 'oled');
+            var commentColor = isOled ? '71717a' : '64748b';
+            var lineNumColor = isOled ? '#52525b' : '#475569';
+            var lineNumActive = isOled ? '#ffffff' : accentHex;
+            var indentBg = isOled ? '#18181b' : '#0f172a';
+            var indentActive = isOled ? '#3f3f46' : (accentHex + '70');
+
+            monaco.editor.defineTheme('NovaXActiveTheme', {
+                base: 'vs-dark',
+                inherit: true,
+                rules: [
+                    { token: '', foreground: fg.replace('#',''), background: bg.replace('#','') },
+                    { token: 'comment', foreground: commentColor, fontStyle: 'italic' },
+                    { token: 'keyword', foreground: (baseTheme === 'purple' || baseTheme === 'roxo') ? 'c084fc' : '5ca7ff', fontStyle: 'bold' },
+                    { token: 'constant.language', foreground: 'f472b6', fontStyle: 'bold' },
+                    { token: 'constant.language.boolean', foreground: 'f472b6', fontStyle: 'bold' },
+                    { token: 'constant.language.nil', foreground: 'f472b6', fontStyle: 'bold' },
+                    { token: 'number', foreground: 'f59e0b' },
+                    { token: 'string', foreground: '86efac' },
+                    { token: 'string.escape', foreground: '34d399' },
+                    { token: 'identifier', foreground: fg.replace('#','') },
+                    { token: 'type', foreground: (baseTheme === 'purple' || baseTheme === 'roxo') ? 'e879f9' : '8cc4ff' },
+                    { token: 'delimiter', foreground: '94a3b8' },
+                    { token: 'operator', foreground: '38bdf8' }
+                ],
+                colors: {
+                    'editor.background': bg,
+                    'editor.foreground': fg,
+                    'editor.lineHighlightBackground': lineHl,
+                    'editor.selectionBackground': selectionBg,
+                    'editor.selectionHighlightBackground': accentHex + '25',
+                    'editorCursor.foreground': accentHex,
+                    'editorWhitespace.foreground': '#1e293b',
+                    'editorIndentGuide.background': indentBg,
+                    'editorIndentGuide.activeBackground': indentActive,
+                    'editorLineNumber.foreground': lineNumColor,
+                    'editorLineNumber.activeForeground': lineNumActive,
+                    'editorGutter.background': gutterBg,
+                    'minimap.background': bg + '90'
+                }
+            });
+
+            monaco.editor.setTheme('NovaXActiveTheme');
+        }
+
+        window.setMonacoTheme = function (theme, accentHex) {
+            if (theme) currentThemeName = String(theme).toLowerCase();
+            if (accentHex) currentAccentHex = String(accentHex);
+
+            try {
+                localStorage.setItem('novax_theme', currentThemeName);
+                if (currentAccentHex) localStorage.setItem('novax_accent', currentAccentHex);
+            } catch (e) { }
+
+            if (monaco && monaco.editor) {
+                defineDynamicAccentTheme(currentThemeName, currentAccentHex);
+            }
+        };
+
+        window.setMonacoAccent = function (accentHex) {
+            window.setMonacoTheme(currentThemeName, accentHex);
+        };
+
+        window.onload = initEditor;
+    </script>
+</body>
+</html>

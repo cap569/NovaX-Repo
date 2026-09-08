@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaX V2.3.5 — Anti-Bypass Security Gateway</title>
+    <meta name="description" content="Official secure download portal for NovaX V2.3.5 Bootstrapper with Multi-Layer Anti-Bypass Handshake.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #030712;
+            --card-bg: rgba(8, 20, 43, 0.92);
+            --primary: #2684ff;
+            --primary-light: #60a5fa;
+            --cyan: #38bdf8;
+            --border: #1a335c;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #22c55e;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(38, 132, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(38, 132, 255, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+        }
+
+        .glow-blob {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(38, 132, 255, 0.18) 0%, rgba(56, 189, 248, 0.05) 60%, transparent 80%);
+            filter: blur(70px);
+            pointer-events: none;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            padding: 38px 34px;
+            width: 92%;
+            max-width: 520px;
+            text-align: center;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 0 50px rgba(38, 132, 255, 0.25);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .logo span.highlight {
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cyan);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .icon-halo {
+            width: 76px;
+            height: 76px;
+            border-radius: 38px;
+            background: #0f2247;
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 25px rgba(38, 132, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px auto;
+            color: var(--cyan);
+            transition: all 0.35s ease;
+        }
+
+        .icon-halo svg {
+            width: 36px;
+            height: 36px;
+            display: block;
+        }
+
+        .icon-halo.verifying {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            animation: pulseGlow 1.2s infinite alternate;
+        }
+
+        .icon-halo.verified {
+            border-color: var(--success);
+            color: var(--success);
+            box-shadow: 0 0 35px rgba(34, 197, 94, 0.65);
+            animation: pulseSuccess 1.5s infinite alternate;
+        }
+
+        .icon-halo.blocked {
+            border-color: var(--error);
+            color: var(--error);
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            from { transform: scale(1); box-shadow: 0 0 15px rgba(38, 132, 255, 0.4); }
+            to { transform: scale(1.06); box-shadow: 0 0 35px rgba(56, 189, 248, 0.8); }
+        }
+
+        @keyframes pulseSuccess {
+            from { transform: scale(1); box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+            to { transform: scale(1.06); box-shadow: 0 0 40px rgba(34, 197, 94, 0.85); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        p.desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .notice-box {
+            background: #091836;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notice-box-icon {
+            font-size: 20px;
+            color: var(--cyan);
+        }
+
+        .notice-box-text {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .notice-box-text strong {
+            color: #ffffff;
+        }
+
+        .features-pill-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .feat-pill {
+            font-size: 11px;
+            background: rgba(38, 132, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(38, 132, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            margin-bottom: 8px;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2684ff 0%, #0284c7 100%);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(38, 132, 255, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(38, 132, 255, 0.8);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.8);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: #061226;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin: 14px 0 10px 0;
+            display: none;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2684ff, #38bdf8, #22c55e);
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+
+        .manual-link {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: block;
+        }
+
+        .manual-link a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .manual-link a:hover {
+            text-decoration: underline;
+        }
+
+        .security-badge {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .security-badge svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="glow-blob"></div>
+
+    <div class="card" id="gatewayCard">
+        <div class="logo"><img src="novax_logo.png" alt="NovaX" style="width: 32px; height: 32px; border-radius: 8px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);">Nova<span class="highlight">X</span></div>
+        <div class="tagline">Anti-Bypass Security Gateway</div>
+
+        <!-- Dynamic State View -->
+        <div id="contentArea">
+            <div class="icon-halo verifying" id="stateIcon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.67-3.13 9.01-7 10.15V3.18z"/>
+                </svg>
+            </div>
+            <h2 id="stateTitle">Verifying Handshake...</h2>
+            <p class="desc" id="stateDesc">Analyzing cryptographic session signature and checkpoint tokens...</p>
+            
+            <div class="progress-bar-container" id="progressContainer">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+
+            <div id="actionArea"></div>
+        </div>
+
+        <div class="security-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.67-3.13 9.01-7 10.15V3.18z"/></svg>
+            Protected with NovaX Secure Download Gateway
+        </div>
+    </div>
+
+    <script>
+        const LINKVERTISE_URL = "https://linkvertise.com/7112555/TNk09WKFUKsr?o=sharing";
+
+        const SVG_SHIELD_VERIFIED = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>`;
+        const SVG_SHIELD_BLOCKED = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm3.54 13.12l-1.42 1.42L12 13.41l-2.12 2.13-1.42-1.42L10.59 12 8.46 9.88l1.42-1.42L12 10.59l2.12-2.13 1.42 1.42L13.41 12l2.13 2.12z"/></svg>`;
+        const SVG_UNLOCK = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h2c0-1.66 1.34-3 3-3s3 1.34 3 3v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>`;
+        const SVG_DOWNLOAD = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>`;
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+
+        // Client-side session handshake for user flow friction
+        function generateHandshakeHash(timestamp, salt) {
+            let str = `${timestamp}_novax_${salt}_client_flow`;
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return Math.abs(hash).toString(36);
+        }
+
+        function initGateway() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const referrer = document.referrer.toLowerCase();
+            const now = Date.now();
+
+            // Anti-Automation UX check
+            if (navigator.webdriver || window.__webdriver || window._phantom || window.Buffer) {
+                showBlockedState("Automated bypass tool detected. Direct access blocked.");
+                return;
+            }
+
+            const visitorHash = urlParams.get('hash') || urlParams.get('linkvertise_hash') || '';
+            if (visitorHash && visitorHash.trim() !== '') {
+                showVerifiedState();
+                return;
+            }
+
+            // Client-side flow checks (UX and abuse friction only; final authorization is server-enforced)
+            const isFromLinkvertise = referrer.includes("linkvertise") || referrer.includes("link-target.net") || referrer.includes("link-to.net");
+            const hasExplicitToken = urlParams.has("token") || urlParams.get("unlocked") === "true";
+
+            const storedSessionTime = parseInt(sessionStorage.getItem("novax_handshake_ts") || "0", 10);
+            const storedHash = sessionStorage.getItem("novax_handshake_hash");
+            const timeElapsed = now - storedSessionTime;
+
+            const isLegitSession = storedSessionTime > 0 && 
+                                  storedHash === generateHandshakeHash(storedSessionTime, "lv") &&
+                                  timeElapsed >= 8000;
+
+            if ((isFromLinkvertise && (isLegitSession || hasExplicitToken)) || (hasExplicitToken && isLegitSession)) {
+                sessionStorage.removeItem("novax_handshake_ts");
+                sessionStorage.removeItem("novax_handshake_hash");
+                showVerifiedState();
+            } else {
+                showBlockedState("Please complete the Linkvertise step to proceed to the secure download.");
+            }
+        }
+
+        function startLinkvertiseStep() {
+            const now = Date.now();
+            const hash = generateHandshakeHash(now, "lv");
+            sessionStorage.setItem("novax_handshake_ts", now.toString());
+            sessionStorage.setItem("novax_handshake_hash", hash);
+
+            window.location.href = LINKVERTISE_URL;
+        }
+
+        function showBlockedState(reason = "You must complete the Linkvertise step to unlock the download.") {
+            const icon = document.getElementById('stateIcon');
+            const title = document.getElementById('stateTitle');
+            const desc = document.getElementById('stateDesc');
+            const actionArea = document.getElementById('actionArea');
+
+            icon.className = "icon-halo blocked";
+            icon.innerHTML = SVG_SHIELD_BLOCKED;
+            title.innerText = "Linkvertise Step Required";
+            desc.innerText = reason;
+
+            actionArea.innerHTML = `
+                <button class="btn btn-primary" onclick="startLinkvertiseStep()">
+                    ${SVG_UNLOCK} Complete Linkvertise to Unlock
+                </button>
+            `;
+        }
+
+        function showVerifiedState() {
+            const icon = document.getElementById('stateIcon');
+            const title = document.getElementById('stateTitle');
+            const desc = document.getElementById('stateDesc');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const actionArea = document.getElementById('actionArea');
+
+            icon.className = "icon-halo verified";
+            icon.innerHTML = SVG_SHIELD_VERIFIED;
+            title.innerText = "Linkvertise Step Completed";
+            desc.innerText = "Linkvertise step completed. Requesting authorization token...";
+            progressContainer.style.display = "block";
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = progress + "%";
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    triggerSecureDownload();
+                }
+            }, 80);
+
+            actionArea.innerHTML = `
+                <div class="features-pill-row">
+                    <span class="feat-pill">⚡ Auto-Dependency Installer</span>
+                    <span class="feat-pill">🌐 Edge WebView2 & VC++</span>
+                </div>
+                <div class="notice-box">
+                    <div class="notice-box-icon">📥</div>
+                    <div class="notice-box-text">
+                        <strong>Download starting:</strong> Once complete, open <code>NovaX_Setup.exe</code> from your browser downloads to start NovaX V2.3.5.
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="triggerSecureDownload()">
+                    ${SVG_DOWNLOAD} Download NovaX V2.3.5 Setup
+                </button>
+                <span class="manual-link">Download did not start automatically? <a href="javascript:void(0)" onclick="triggerSecureDownload()">Click here</a></span>
+            `;
+        }
+
+        let isAuthInProgress = false;
+        let cachedDownloadEndpoint = null;
+
+        function startFileDownload(endpoint) {
+            if (!endpoint) return;
+            const link = document.createElement('a');
+            link.href = endpoint;
+            link.setAttribute('download', 'NovaX_Setup.exe');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function triggerSecureDownload() {
+            if (cachedDownloadEndpoint) {
+                startFileDownload(cachedDownloadEndpoint);
+                return;
+            }
+
+            if (isAuthInProgress) {
+                return;
+            }
+            isAuthInProgress = true;
+
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const visitorHash = urlParams.get('hash') || urlParams.get('linkvertise_hash') || '';
+
+                const resp = await fetch('/api/token', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        resource: 'setup',
+                        hash: visitorHash
+                    })
+                });
+
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data && data.downloadEndpoint) {
+                        cachedDownloadEndpoint = data.downloadEndpoint;
+                        startFileDownload(cachedDownloadEndpoint);
+                        return;
+                    }
+                } else {
+                    const errData = await resp.json().catch(() => ({}));
+                    showBlockedState(errData.error || "Server authorization failed. Please restart the download flow.");
+                }
+            } catch (e) {
+                showBlockedState("Unable to reach authorization server. Please try again.");
+            } finally {
+                isAuthInProgress = false;
+            }
+        }
+
+        setTimeout(initGateway, 400);
+    </script>
+</body>
+</html>

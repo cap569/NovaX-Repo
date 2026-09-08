@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaX Setup — Device Pairing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            background-color: #0d0e15;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #161824;
+            border: 1px solid #282b3d;
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .logo { font-size: 24px; font-weight: 800; color: #a855f7; margin-bottom: 16px; letter-spacing: -0.5px; }
+        .logo span { color: #38bdf8; }
+        .status-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .status-icon.success { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+        .status-icon.error { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        p { font-size: 14px; color: #94a3b8; line-height: 1.5; margin-bottom: 24px; }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 20px;
+            background: #a855f7;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn:hover { background: #9333ea; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .code-box {
+            background: #0f111a;
+            border: 1px dashed #334155;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 15px;
+            color: #38bdf8;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">NOVA<span>X</span></div>
+        <div class="status-icon" id="statusIcon">⚡</div>
+        <h1 id="statusTitle">Pairing NovaX Setup</h1>
+        <p id="statusDesc">Approve connection to authorize this NovaX installation.</p>
+        <div class="code-box" id="codeBox">Pairing code...</div>
+        <button class="btn" id="btnApprove" onclick="approvePairing()">Approve Connection</button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const pairId = urlParams.get('code') || urlParams.get('pairId') || '';
+
+        const codeBox = document.getElementById('codeBox');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusTitle = document.getElementById('statusTitle');
+        const statusDesc = document.getElementById('statusDesc');
+        const btnApprove = document.getElementById('btnApprove');
+
+        if (!pairId) {
+            codeBox.innerText = "No pairing code detected in URL";
+            statusTitle.innerText = "Missing Code";
+            statusDesc.innerText = "Please open this page using the link provided by NovaX Setup.";
+            btnApprove.disabled = true;
+        } else {
+            codeBox.innerText = pairId;
+            // Auto-trigger approval attempt
+            setTimeout(approvePairing, 300);
+        }
+
+        async function approvePairing() {
+            if (!pairId) return;
+            btnApprove.disabled = true;
+            btnApprove.innerText = "Verifying Authorization...";
+
+            try {
+                const resp = await fetch('/api/pair-approve', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pairId: pairId })
+                });
+
+                if (resp.ok) {
+                    statusIcon.className = "status-icon success";
+                    statusIcon.innerText = "✓";
+                    statusTitle.innerText = "Connection Approved!";
+                    statusDesc.innerText = "Your NovaX Setup has been authorized. You can now close this tab and return to the installer.";
+                    btnApprove.style.display = "none";
+                } else {
+                    const data = await resp.json().catch(() => ({}));
+                    statusIcon.className = "status-icon error";
+                    statusIcon.innerText = "✕";
+                    statusTitle.innerText = "Authorization Required";
+                    statusDesc.innerText = data.error || "Please ensure you have completed the Linkvertise verification on the download page.";
+                    btnApprove.innerText = "Retry Approval";
+                    btnApprove.disabled = false;
+                }
+            } catch (err) {
+                statusIcon.className = "status-icon error";
+                statusIcon.innerText = "✕";
+                statusTitle.innerText = "Connection Failed";
+                statusDesc.innerText = "Unable to reach server. Please try again.";
+                btnApprove.innerText = "Retry";
+                btnApprove.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

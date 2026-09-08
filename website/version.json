@@ -1,0 +1,10 @@
+{
+    "version": "2.3.5",
+    "buildDate": "2026-09-04",
+    "downloadUrl": "https://getnovaxv2.vercel.app/downloads/NovaX_Latest.zip",
+    "updateAuthUrl": "https://getnovaxv2.vercel.app/api/update-token",
+    "sha256": "26f2b5358d7eb194b32203a9346df83e0cc3ede793527c9c5703979aea7916b2",
+    "setupUrl": "https://getnovaxv2.vercel.app/downloads/NovaX_Setup.exe",
+    "executableName": "NovaX.exe",
+    "changelog": "NovaX V2.3.5 - Migrated to Velocity API (Level 8, 99% UNC / 98% sUNC). Embedded automatic Administrator elevation manifest. Improved provider state handling and Bootstrapper installation logic. General stability improvements."
+}

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaX Web Studio v2.3.5 — Cloud Luau IDE & Script Workspace</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="novaxweb.css">
+</head>
+<body>
+    <header class="web-header">
+        <div class="header-left">
+            <a href="index.html" class="web-logo" title="Back to NovaX Home">
+                <img src="novax_logo.png" alt="NovaX" style="width: 26px; height: 26px; border-radius: 6px; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);">
+                <span class="logo-text">Nova<span>X</span></span>
+            </a>
+            <span class="web-badge" data-i18n="title_web">Web Studio</span><span class="web-badge" style="background:rgba(38,132,255,0.2);color:#38bdf8;border:1px solid #2684ff;margin-left:6px;">v2.3.5</span>
+            <div class="nav-divider"></div>
+            <nav class="header-links">
+                <a href="index.html" class="header-link"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="index.html#scripthub" class="header-link"><i class="fa-solid fa-scroll"></i> <span data-i18n="nav_hub">Script Hub</span></a>
+                <a href="https://linkvertise.com/7112555/TNk09WKFUKsr?o=sharing" target="_blank" rel="noopener" class="header-link"><i class="fa-solid fa-download"></i> <span data-i18n="nav_download">Get App</span></a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <button class="btn-send-app" id="btnSendAppHeader" title="Execute directly in NovaX Desktop">
+                <i class="fa-solid fa-rocket"></i>
+                <span data-i18n="btn_send_app">Send to App</span>
+            </button>
+
+                        <button class="btn-send-app" id="btnObfuscator" title="Luau Minifier & Obfuscator" style="background: rgba(38, 132, 255, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--cyan);">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span data-i18n="btn_obfuscator">Obfuscator</span>
+            </button>
+
+            <button class="icon-btn" id="btnHelp" title="Guide & Shortcuts" style="width: 32px; height: 32px; font-size: 14px;">
+                <i class="fa-solid fa-circle-question"></i>
+            </button>
+
+            <div class="theme-dropdown">
+                <button class="btn-theme" id="btnTheme" title="Change Theme">
+                    <i class="fa-solid fa-palette"></i>
+                    <span id="currentThemeLabel">Theme</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </button>
+                <div class="theme-menu" id="themeMenu">
+                    <div class="theme-item" data-theme="blue"><span class="theme-color-dot" style="background:#2684ff;"></span> NovaX Blue</div>
+                    <div class="theme-item" data-theme="black"><span class="theme-color-dot" style="background:#ffffff;"></span> OLED Black</div>
+                    <div class="theme-item" data-theme="purple"><span class="theme-color-dot" style="background:#c084fc;"></span> Neon Purple</div>
+                    <div class="theme-item" data-theme="ocean"><span class="theme-color-dot" style="background:#2dd4bf;"></span> Midnight Ocean</div>
+                </div>
+            </div>
+
+            <div class="lang-dropdown">
+                <button class="btn-lang" id="btnLang" title="Change Language">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="currentLangLabel">EN</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <div class="lang-item" data-lang="en"><span class="lang-code-tag">EN</span> English</div>
+                    <div class="lang-item" data-lang="es"><span class="lang-code-tag">ES</span> Espaï¿½ol</div>
+                    <div class="lang-item" data-lang="pt"><span class="lang-code-tag">PT</span> Portuguï¿½s</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="web-workspace">
+        <aside class="web-sidebar" id="webSidebar">
+            <div class="sidebar-top">
+                <span class="sidebar-title" data-i18n="sidebar_vault">POPULAR SCRIPTS</span>
+                <div class="sidebar-actions">
+                    <button class="icon-btn" id="btnNewFile" title="New Script">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text" id="searchVaultInput" placeholder="Search scripts..." data-i18n-placeholder="search_placeholder">
+            </div>
+
+            <div class="sidebar-list" id="vaultList"></div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <main class="main-content">
+            <div class="tabs-bar">
+                <button class="icon-btn" id="btnToggleSidebar" title="Toggle Sidebar" style="margin-right: 6px;">
+                    <i class="fa-solid fa-folder-tree"></i>
+                </button>
+                <div class="tabs-list" id="tabsList"></div>
+                <button class="tab-add-btn" id="btnAddTab" title="Add Tab">+</button>
+            </div>
+
+            <div class="action-bar">
+                <div class="action-group">
+                    <button class="act-btn act-btn-primary" id="btnSendApp" title="Send to NovaX app via protocol">
+                        <i class="fa-solid fa-rocket"></i> <span data-i18n="act_send">Send to NovaX</span>
+                    </button>
+                    <button class="act-btn" id="btnSaveTab" title="Save current tab">
+                        <i class="fa-solid fa-floppy-disk text-success"></i> <span data-i18n="act_save">Save Tab</span>
+                    </button>
+                    <button class="act-btn" id="btnCopy" title="Copy code">
+                        <i class="fa-solid fa-copy"></i> <span data-i18n="act_copy">Copy</span>
+                    </button>
+                    <button class="act-btn" id="btnFormat" title="Beautify Luau code">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="act_format">Format</span>
+                    </button>
+                    <button class="act-btn" id="btnMinify" title="Minify code">
+                        <i class="fa-solid fa-compress"></i> <span data-i18n="act_minify">Minify</span>
+                    </button>
+                </div>
+
+                <div class="action-group">
+                    <div class="snippets-menu">
+                        <button class="act-btn" id="btnSnippets" title="Insert Luau snippets">
+                            <i class="fa-solid fa-bolt"></i> <span data-i18n="act_snippets">Snippets</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 9px; margin-left: 2px;"></i>
+                        </button>
+                        <div class="snippets-dropdown" id="snippetsDropdown">
+                            <div class="snippet-opt" data-snippet="antiafk"><i class="fa-solid fa-shield-halved" style="color:var(--emerald);"></i> Anti-AFK (20 min bypass)</div>
+                            <div class="snippet-opt" data-snippet="serverhop"><i class="fa-solid fa-arrows-rotate" style="color:var(--cyan);"></i> Server Hop / Rejoin</div>
+                            <div class="snippet-opt" data-snippet="infjump"><i class="fa-solid fa-person-running" style="color:var(--primary-light);"></i> Infinite Jump & Speed</div>
+                            <div class="snippet-opt" data-snippet="esp"><i class="fa-solid fa-eye" style="color:var(--amber);"></i> Highlight Player ESP</div>
+                            <div class="snippet-opt" data-snippet="loadstring"><i class="fa-solid fa-terminal" style="color:var(--cyan);"></i> Loadstring Template</div>
+                        </div>
+                    </div>
+
+                    <button class="act-btn" id="btnImport" title="Import file">
+                        <i class="fa-solid fa-folder-open"></i> <span data-i18n="act_import">Import</span>
+                    </button>
+                    <input type="file" id="fileInput" accept=".lua,.luau,.txt" style="display: none;">
+
+                    <button class="act-btn" id="btnExport" title="Export file">
+                        <i class="fa-solid fa-download"></i> <span data-i18n="act_export">Export</span>
+                    </button>
+
+                    <button class="act-btn" id="btnClear" title="Clear buffer">
+                        <i class="fa-solid fa-trash-can"></i> <span data-i18n="act_clear">Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div id="monacoHost"></div>
+                <textarea id="fallbackEditor" class="fallback-editor" spellcheck="false"></textarea>
+            </div>
+
+            <div class="mobile-touch-bar" id="mobileTouchBar">
+                <button class="touch-key" data-insert="local ">local</button>
+                <button class="touch-key" data-insert="function ">fn</button>
+                <button class="touch-key" data-insert="end">end</button>
+                <button class="touch-key" data-insert="then ">then</button>
+                <button class="touch-key" data-insert="(&quot;&quot;)">("")</button>
+                <button class="touch-key" data-insert="{}">{}</button>
+                <button class="touch-key" data-insert="[]">[]</button>
+                <button class="touch-key" data-insert=" == ">==</button>
+                <button class="touch-key" data-insert=":">:</button>
+                <button class="touch-key" data-insert="print()">print</button>
+                <button class="touch-key" data-insert="task.wait()">wait</button>
+            </div>
+
+            <footer class="status-bar">
+                <div class="status-left">
+                    <span class="status-tag"><i class="fa-solid fa-code" style="color: var(--cyan)"></i> Luau / Lua 5.1</span>
+                    <span id="statusLineCol">Ln 1, Col 1</span>
+                    <span id="statusChars">0 chars ï¿½ 0.0 KB</span>
+                </div>
+                <div class="status-right">
+                    <span class="status-tag"><span class="status-dot" id="saveDot"></span> <span id="statusSave" data-i18n="status_saved">Saved locally</span></span>
+                    <span>UTF-8</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <div class="custom-context-menu" id="tabContextMenu">
+        <div class="ctx-item" data-action="run"><i class="fa-solid fa-rocket text-primary"></i> <span data-i18n="ctx_run">Send to NovaX</span></div>
+        <div class="ctx-item" data-action="rename"><i class="fa-solid fa-pen-to-square"></i> <span data-i18n="ctx_rename">Rename Tab</span></div>
+        <div class="ctx-item" data-action="duplicate"><i class="fa-solid fa-copy"></i> <span data-i18n="ctx_duplicate">Duplicate Tab</span></div>
+        <div class="ctx-item" data-action="save"><i class="fa-solid fa-floppy-disk text-success"></i> <span data-i18n="ctx_save">Save Tab</span></div>
+        <div class="ctx-item" data-action="export"><i class="fa-solid fa-download"></i> <span data-i18n="ctx_export">Download .lua</span></div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-item" data-action="format"><i class="fa-solid fa-wand-magic-sparkles text-cyan"></i> <span data-i18n="ctx_format">Format Code</span></div>
+        <div class="ctx-item" data-action="copy"><i class="fa-solid fa-clipboard"></i> <span data-i18n="ctx_copy">Copy Code</span></div>
+        <div class="ctx-item" data-action="clear"><i class="fa-solid fa-broom"></i> <span data-i18n="ctx_clear">Clear Code</span></div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-item" data-action="close"><i class="fa-solid fa-xmark"></i> <span data-i18n="ctx_close">Close Tab</span></div>
+        <div class="ctx-item" data-action="close_others"><i class="fa-solid fa-ban"></i> <span data-i18n="ctx_close_others">Close Other Tabs</span></div>
+        <div class="ctx-item ctx-danger" data-action="delete"><i class="fa-solid fa-trash-can"></i> <span data-i18n="ctx_delete">Delete Tab</span></div>
+    </div>
+
+    <div class="modal-overlay" id="renameModal">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-pen-to-square" style="color: var(--cyan);"></i>
+                    <span data-i18n="modal_rename_title">Rename Tab</span>
+                </div>
+                <button class="modal-close" id="btnCloseRename">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label class="modal-label" data-i18n="modal_rename_label">New Script Name:</label>
+                <input type="text" id="renameTabInput" class="modal-input" placeholder="Script.lua" spellcheck="false">
+                <div class="modal-actions">
+                    <button class="btn btn-sm btn-glass" id="btnCancelRename" data-i18n="btn_cancel">Cancel</button>
+                    <button class="btn btn-sm btn-primary" id="btnConfirmRename" data-i18n="btn_save">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Obfuscator & Minifier Modal -->
+    <div class="modal-overlay" id="obfuscatorModal" style="display: none;">
+        <div class="modal-card" style="max-width: 720px; width: 92%;">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(38, 132, 255, 0.15); border: 1px solid var(--cyan); display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 16px;">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 17px; font-weight: 700; color: #fff; margin: 0;">Luau Obfuscator &amp; Minifier</h3>
+                        <span style="font-size: 11px; color: var(--text-muted);">Protect, compress, and encrypt your Roblox scripts</span>
+                    </div>
+                </div>
+                <button class="modal-close" id="btnCloseObfuscator">&times;</button>
+            </div>
+
+            <div class="modal-body" style="padding: 18px 24px; display: flex; flex-direction: column; gap: 16px;">
+                <!-- Mode Selector -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+                    <label class="obf-mode-card active" id="modeCardMinify" style="cursor: pointer; background: rgba(15, 34, 71, 0.6); border: 1.5px solid var(--cyan); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="obfMode" value="minify" checked style="accent-color: var(--cyan);">
+                        <div>
+                            <div style="font-size: 13px; font-weight: 700; color: #fff;">⚡ Básica — Minify</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Remove comentários e espaços</div>
+                        </div>
+                    </label>
+
+                    <label class="obf-mode-card" id="modeCardHex" style="cursor: pointer; background: rgba(15, 34, 71, 0.6); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="obfMode" value="hex" style="accent-color: var(--cyan);">
+                        <div>
+                            <div style="font-size: 13px; font-weight: 700; color: #fff;">🛡️ Básica — Hex Table</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Tabela de bytes e strings hexadecimais</div>
+                        </div>
+                    </label>
+
+                    <label class="obf-mode-card" id="modeCardWrapper" style="cursor: pointer; background: rgba(15, 34, 71, 0.6); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="obfMode" value="wrapper" style="accent-color: var(--cyan);">
+                        <div>
+                            <div style="font-size: 13px; font-weight: 700; color: #fff;">🔒 Reforçada — VM Wrapper</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Anti-Tamper e criptografia XOR</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Code Previews -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">
+                            <span>SOURCE SCRIPT</span>
+                            <span id="srcSizeBadge">0 B</span>
+                        </div>
+                        <textarea id="obfSourceText" placeholder="-- Paste or load Luau script here..." style="width: 100%; height: 160px; background: #061126; border: 1px solid var(--border); border-radius: 10px; color: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 10px; resize: none;"></textarea>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">
+                            <span>OBFUSCATED OUTPUT</span>
+                            <span id="outSizeBadge" style="color: var(--cyan);">0 B</span>
+                        </div>
+                        <textarea id="obfResultText" readonly placeholder="-- Obfuscated code will appear here..." style="width: 100%; height: 160px; background: #061126; border: 1px solid var(--border); border-radius: 10px; color: #38bdf8; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 10px; resize: none;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 6px;">
+                    <div style="display: flex; gap: 8px;">
+                        <button class="act-btn act-btn-primary" id="btnRunObfuscate" style="padding: 9px 18px; font-weight: 700; background: linear-gradient(135deg, #2684ff, #0284c7); border: none; border-radius: 10px; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Process Script
+                        </button>
+                        <button class="act-btn" id="btnLoadCurrentTab" style="padding: 9px 14px; font-size: 12px; background: rgba(15, 34, 71, 0.8); border: 1px solid var(--border); border-radius: 10px; color: #cbd5e1; cursor: pointer;">
+                            <i class="fa-solid fa-file-import"></i> Load Active Tab
+                        </button>
+                    </div>
+
+                    <div style="display: flex; gap: 8px;">
+                        <button class="act-btn" id="btnCopyObfuscated" style="padding: 9px 14px; font-size: 12px; background: rgba(15, 34, 71, 0.8); border: 1px solid var(--border); border-radius: 10px; color: #cbd5e1; cursor: pointer;">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="act-btn" id="btnApplyToEditor" style="padding: 9px 14px; font-size: 12px; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; border-radius: 10px; color: #22c55e; cursor: pointer;">
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i> Send to Editor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="modal-overlay" id="helpModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--cyan);"></i>
+                    <span data-i18n="help_title">NovaX Web Studio Guide</span>
+                </div>
+                <button class="modal-close" id="btnCloseHelp">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h4><i class="fa-solid fa-keyboard" style="color: var(--cyan); margin-right: 6px;"></i><span data-i18n="help_shortcuts_title">Keyboard Shortcuts</span></h4>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item"><span class="keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span> <span data-i18n="sc_send">Send script to NovaX App</span></div>
+                        <div class="shortcut-item"><span class="keys"><kbd>Ctrl</kbd> + <kbd>S</kbd></span> <span data-i18n="sc_save">Save tab locally</span></div>
+                        <div class="shortcut-item"><span class="keys"><kbd>Ctrl</kbd> + <kbd>F</kbd></span> <span data-i18n="sc_find">Find in editor</span></div>
+                        <div class="shortcut-item"><span class="keys"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></span> <span data-i18n="sc_format">Beautify & Format code</span></div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h4><i class="fa-solid fa-computer-mouse" style="color: var(--cyan); margin-right: 6px;"></i><span data-i18n="help_mouse_title">Right-Click Superpowers</span></h4>
+                    <p data-i18n="help_mouse_desc">Right-click any tab to rename, duplicate, export, copy, or execute directly in NovaX Desktop!</p>
+                </div>
+
+                <div class="help-section">
+                    <h4><i class="fa-solid fa-rocket" style="color: var(--cyan); margin-right: 6px;"></i><span data-i18n="help_how_title">1-Click Execution</span></h4>
+                    <p data-i18n="help_how_desc">Clicking <strong>"Send to NovaX"</strong> sends your code directly to the NovaX desktop client on your PC via <code>novax://</code> protocol for instant execution in Roblox!</p>
+                </div>
+
+                <div class="help-section">
+                    <h4><i class="fa-solid fa-lightbulb" style="color: var(--cyan); margin-right: 6px;"></i><span data-i18n="help_templates_title">Quick Starter Templates</span></h4>
+                    <div class="template-btns">
+                        <button class="tpl-btn" data-tpl="base"><i class="fa-solid fa-cube" style="color: var(--cyan);"></i> Basic Roblox Template</button>
+                        <button class="tpl-btn" data-tpl="rayfield"><i class="fa-solid fa-layer-group" style="color: var(--primary-light);"></i> Rayfield UI Template</button>
+                        <button class="tpl-btn" data-tpl="orion"><i class="fa-solid fa-wand-magic-sparkles" style="color: #c084fc;"></i> Orion Library Template</button>
+                        <button class="tpl-btn" data-tpl="antiafk"><i class="fa-solid fa-shield-halved" style="color: var(--emerald);"></i> Anti-AFK Script</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="novaxweb.js"></script>
+</body>
+</html>
+
+
