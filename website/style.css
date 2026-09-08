@@ -1217,18 +1217,24 @@ body {
 }
 
 .faq-answer {
-    max-height: 0;
+    display: grid;
+    grid-template-rows: 0fr;
     overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s ease;
+    transition: grid-template-rows 0.3s ease, padding 0.3s ease;
     padding: 0 24px;
     color: var(--text-muted);
     font-size: 14px;
     line-height: 1.65;
 }
 
+.faq-answer > p {
+    min-height: 0;
+    overflow: hidden;
+}
+
 .faq-item.active .faq-answer,
 .faq-item.open .faq-answer {
-    max-height: 250px;
+    grid-template-rows: 1fr;
     padding-bottom: 20px;
 }
 
@@ -2169,7 +2175,7 @@ body {
     }
 
     .faq-answer {
-        padding: 0 14px 12px;
+        padding: 0 14px;
         font-size: 12px;
     }
 
@@ -2236,4 +2242,48 @@ body {
     background: rgba(20, 44, 92, 0.7);
     border-color: rgba(56, 189, 248, 0.4);
     transform: translateX(4px);
+}
+
+/* Keep mobile content within its own layout, including translated labels. */
+@media (max-width: 1140px) {
+    .nav { height: calc(100dvh - 64px); overscroll-behavior: contain; }
+    .nav-link { flex-shrink: 0; white-space: normal; }
+}
+
+@media (max-width: 768px) {
+    .header .logo { gap: 4px; }
+    .header .logo img { flex-shrink: 0; }
+    .header-actions { flex-shrink: 0; gap: 4px; }
+    .lang-btn, .discord-btn, .mobile-toggle { min-height: 44px; }
+    .discord-btn, .mobile-toggle { width: 44px; }
+    .lang-item, .btn, .mockup-btn { min-height: 44px; }
+    .status-pill .pulse-dot, .tool-icon { flex-shrink: 0; }
+    .hero-subtitle, .section-desc { font-size: 15px; line-height: 1.65; }
+    .features-grid > *, .script-grid > *, .tools-grid > *,
+    .arch-grid > *, .cheatsheet-grid > *, .contributors-grid > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .tool-card textarea, .tool-input { font-size: 16px; }
+    .tool-actions .btn { white-space: normal; }
+    .cheat-top { flex-wrap: wrap; gap: 6px; }
+    .mockup-tab { flex-shrink: 0; min-height: 44px; }
+    .mockup-toolbar-left, .mockup-toolbar-right { flex-wrap: wrap; }
+    .mockup-toolbar { height: auto; min-height: 48px; }
+    .changelog-card { padding: 20px 16px; min-width: 0; }
+    .changelog-card div { min-width: 0; overflow-wrap: anywhere; }
+    .changelog-card > div:first-child > div:first-child { flex-wrap: wrap; }
+    .changelog-card h3 { overflow-wrap: anywhere; }
+    .changelog-card > div:first-child > div:first-child > div:last-child > div {
+        flex-wrap: wrap;
+    }
+    .changelog-item { padding: 14px 12px; gap: 10px; }
+    .toast-container { width: max-content; max-width: calc(100% - 32px); }
+    .toast { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 375px) {
+    .header .version-tag { padding-inline: 3px; font-size: 9px; }
+    .header .logo-text { font-size: 16px; }
+    .header .lang-btn { padding-inline: 5px; }
 }

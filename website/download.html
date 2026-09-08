@@ -321,6 +321,16 @@
             height: 14px;
             fill: var(--cyan);
         }
+        @media (max-width: 768px) {
+            body { min-height: 100dvh; overflow-x: hidden; overflow-y: auto; padding: 20px 16px; }
+            .card { width: 100%; padding: 28px 20px; overflow-wrap: anywhere; }
+            .glow-blob { width: min(550px, 100%); }
+            .notice-box-text { min-width: 0; font-size: 13px; }
+            .notice-box-icon, .btn svg, .security-badge svg { flex-shrink: 0; }
+            p.desc { font-size: 14px; line-height: 1.6; }
+            .btn { min-height: 44px; padding-inline: 12px; }
+            .manual-link a { display: inline-block; padding-block: 12px; }
+        }
     </style>
 </head>
 <body>

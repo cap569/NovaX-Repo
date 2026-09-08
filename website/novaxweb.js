@@ -894,7 +894,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             if (fallbackTextarea) {
                 fallbackTextarea.style.display = "block";
-                fallbackTextarea.value = tabs[0].code;
+                fallbackTextarea.value = (tabs.find(t => t.id === currentTabId) || tabs[0]).code;
                 fallbackTextarea.addEventListener("input", () => {
                     const currentTab = tabs.find(t => t.id === currentTabId);
                     if (currentTab) {
@@ -1335,9 +1335,9 @@ document.addEventListener("DOMContentLoaded", () => {
         btnObfuscator.addEventListener('click', () => {
             obfuscatorModal.style.display = 'flex';
             // Auto load current editor tab if available
-            const currentTab = tabs.find(t => t.id === activeTabId);
+            const currentTab = tabs.find(t => t.id === currentTabId);
             if (currentTab && (!obfSourceText.value || !obfSourceText.value.trim())) {
-                obfSourceText.value = currentTab.code || '';
+                obfSourceText.value = getEditorCode();
                 srcSizeBadge.textContent = formatBytes(new Blob([obfSourceText.value]).size);
             }
         });
@@ -1357,9 +1357,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnLoadCurrentTab) {
         btnLoadCurrentTab.addEventListener('click', () => {
-            const currentTab = tabs.find(t => t.id === activeTabId);
+            const currentTab = tabs.find(t => t.id === currentTabId);
             if (currentTab) {
-                obfSourceText.value = currentTab.code || '';
+                obfSourceText.value = getEditorCode();
                 srcSizeBadge.textContent = formatBytes(new Blob([obfSourceText.value]).size);
                 showToast("Active tab loaded into source!", "fa-file-import");
             }
@@ -1383,10 +1383,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 showToast("Please process a script first!", "fa-triangle-exclamation");
                 return;
             }
-            const currentTab = tabs.find(t => t.id === activeTabId);
-            if (currentTab && editor) {
-                currentTab.code = obfResultText.value;
-                editor.setValue(currentTab.code);
+            const currentTab = tabs.find(t => t.id === currentTabId);
+            if (currentTab) {
+                setEditorCode(obfResultText.value);
+                saveTabsToStorage();
                 obfuscatorModal.style.display = 'none';
                 showToast("Applied to active editor tab!", "fa-circle-check");
             }
