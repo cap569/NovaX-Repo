@@ -17,13 +17,17 @@ namespace NovaX.Bootstrapper.Services
 
         private const string VersionEndpoint = "https://getnovaxv2.vercel.app/version.json";
         public const string CurrentTargetVersion = "2.4.0";
-        public const string CurrentExpectedSha256 = "14e837e49f988fc132d8bad9e6a0ef9be9b3e9f3e96e76831e9cc0347525e024";
+        public const string CurrentExpectedSha256 = "06aa04c4c2be97a0a473c441c3b38a41f132dd123ac9c55dc8d9af2b921f1182";
         public const string DefaultDownloadUrl = "https://getnovaxv2.vercel.app/downloads/NovaX_Latest.zip";
 
         private string GetCredentialFilePath()
         {
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+#if NOVAX_DEV_NO_PAIRING
+            string configDir = Path.Combine(localAppData, "NovaX-Dev", "config");
+#else
             string configDir = Path.Combine(localAppData, "NovaX", "config");
+#endif
             if (!Directory.Exists(configDir)) Directory.CreateDirectory(configDir);
             return Path.Combine(configDir, "auth.dat");
         }
@@ -152,7 +156,11 @@ namespace NovaX.Bootstrapper.Services
         public string GetAppBinDirectory()
         {
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+#if NOVAX_DEV_NO_PAIRING
+            string binDir = Path.Combine(localAppData, "NovaX-Dev", "bin");
+#else
             string binDir = Path.Combine(localAppData, "NovaX", "bin");
+#endif
             if (!Directory.Exists(binDir)) Directory.CreateDirectory(binDir);
             return binDir;
         }
@@ -160,7 +168,11 @@ namespace NovaX.Bootstrapper.Services
         public string GetUserDownloadsNovaXPath()
         {
             string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+#if NOVAX_DEV_NO_PAIRING
+            string downloadsDir = Path.Combine(userProfile, "Downloads", $"NovaX V{CurrentTargetVersion}-Dev");
+#else
             string downloadsDir = Path.Combine(userProfile, "Downloads", $"NovaX V{CurrentTargetVersion}");
+#endif
             return downloadsDir;
         }
 
@@ -414,8 +426,13 @@ namespace NovaX.Bootstrapper.Services
                                     string? installCred = LoadInstallationCredential();
                                     if (string.IsNullOrEmpty(installCred))
                                     {
+#if NOVAX_DEV_NO_PAIRING
+                                        // DEV build only: skip pairing and continue locally
+                                        installCred = "DEV_LOCAL_BYPASS_TOKEN";
+#else
                                         // First-run: initiate browser pairing to obtain installation credential
                                         installCred = await PerformBrowserPairingAsync(client, onProgress);
+#endif
                                     }
 
                                     if (!string.IsNullOrEmpty(installCred))
@@ -450,11 +467,16 @@ namespace NovaX.Bootstrapper.Services
                                 catch { }
                             }
 
+#if NOVAX_DEV_NO_PAIRING
+                            // DEV build: use verified embedded package directly for isolated local testing
+                            effectiveDownloadUrl = "";
+#else
                             // Fall back to direct downloadUrl or DefaultDownloadUrl if auth token was not obtained
                             if (string.IsNullOrEmpty(effectiveDownloadUrl))
                             {
                                 effectiveDownloadUrl = !string.IsNullOrEmpty(downloadUrl) ? downloadUrl : DefaultDownloadUrl;
                             }
+#endif
 
                             if (!string.IsNullOrEmpty(effectiveDownloadUrl))
                             {

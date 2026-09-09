@@ -221,7 +221,7 @@
                                     <Condition Property="IsChecked" Value="True" />
                                 </MultiTrigger.Conditions>
                                 <Setter TargetName="knob" Property="Background" Value="#ffffff" />
-                                <Setter TargetName="track" Property="BorderBrush" Value="#ffffff" />
+                                <Setter TargetName="track" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
                                 <Setter TargetName="track" Property="Effect">
                                     <Setter.Value>
                                         <DropShadowEffect Color="{DynamicResource PrimaryColor}" BlurRadius="14" ShadowDepth="0" Opacity="0.5" />
@@ -432,7 +432,7 @@
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.ExitActions>
-                                <Setter TargetName="border" Property="BorderBrush" Value="#4a7a9b" />
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
                                 <Setter TargetName="border" Property="Background" Value="{DynamicResource CardInnerBadgeBrush}" />
                                 <Setter Property="Foreground" Value="#ffffff" />
                             </Trigger>
@@ -708,7 +708,7 @@
                                     <Condition Property="IsChecked" Value="True" />
                                 </MultiTrigger.Conditions>
                                 <Setter TargetName="knob" Property="Background" Value="#ffffff" />
-                                <Setter TargetName="track" Property="BorderBrush" Value="#ffffff" />
+                                <Setter TargetName="track" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
                             </MultiTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -1550,6 +1550,35 @@
         </Style>
         <!-- Toolbar metrics shared by primary and secondary actions. -->
         <Style x:Key="EditorToolbarButton" TargetType="Button" BasedOn="{StaticResource GlassActionButton}">
+            <!-- No transformed or external glow layer on the compact toolbar. -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource CyanAccentBrush}" />
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource CardInnerBadgeBrush}" />
+                                <Setter Property="Foreground" Value="#ffffff" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.78" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
             <Setter Property="ToolTipService.IsEnabled" Value="False" />
             <Setter Property="Height" Value="36" />
             <Setter Property="Padding" Value="4,0" />

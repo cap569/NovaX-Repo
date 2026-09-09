@@ -14,6 +14,10 @@
     <FileVersion>2.4.0.0</FileVersion>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(SkipPairing)' == 'true'">
+    <DefineConstants>$(DefineConstants);NOVAX_DEV_NO_PAIRING</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="Assets\NovaX_Latest.zip" />
     <Resource Include="Assets\app.ico" />

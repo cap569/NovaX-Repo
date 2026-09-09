@@ -73,8 +73,13 @@ namespace NovaX.Bootstrapper
         private void ApplyLocalization()
         {
             var loc = BootstrapperLocalizationService.Instance;
+#if NOVAX_DEV_NO_PAIRING
+            txtTitle.Text = "NovaX Bootstrapper v2.4.0 DEV";
+            txtTagline.Text = "PAIRING DISABLED - LOCAL DEV BUILD";
+#else
             txtTitle.Text = loc.Get("App_Title", "NovaX Bootstrapper V2.4.0");
             txtTagline.Text = loc.Get("Tagline", "NEXT-GEN LUAU EXECUTION ENGINE");
+#endif
             btnMinimize.ToolTip = loc.Get("ToolTip_Minimize", "Minimize");
             btnClose.ToolTip = loc.Get("ToolTip_Close", "Close");
             txtRetryBtn.Text = loc.Get("Btn_Retry", "Retry");
