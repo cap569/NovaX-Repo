@@ -7,6 +7,7 @@ Bootstrapper_Publish/
 boot_publish/
 NovaX_Publish/
 publish_temp/
+dev_publish/
 
 *.log
 *.tmp

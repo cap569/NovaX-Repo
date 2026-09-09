@@ -2,8 +2,8 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
-using System.Text.Json;
+using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using NovaX.Models;
 
@@ -14,7 +14,16 @@ namespace NovaX.Services
         private static ScriptHubService? _instance;
         public static ScriptHubService Instance => _instance ??= new ScriptHubService();
 
-        private readonly HttpClient _httpClient;
+        private readonly IScriptProvider _provider;
+        private readonly Dictionary<(string Query, int Page), (DateTimeOffset Expires, ScriptSearchResult Result)> _cache = new();
+        private CancellationTokenSource? _activeSearch;
+        private Task? _activeTask;
+        private (string Query, int Page) _activeKey;
+        private string _loadedQuery = "";
+        public string LoadedSearchQuery => _loadedQuery;
+        public ScriptSearchStatus LastSearchStatus { get; private set; } = ScriptSearchStatus.Success;
+        public int CurrentPage { get; private set; }
+        public bool HasMorePages { get; private set; }
         public ObservableCollection<ScriptItemModel> Scripts { get; } = new ObservableCollection<ScriptItemModel>();
         public ObservableCollection<ScriptItemModel> ScriptBloxScripts { get; } = new ObservableCollection<ScriptItemModel>();
         public string ScriptsDirectory => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "scripts");
@@ -22,12 +31,9 @@ namespace NovaX.Services
         public bool IsLoadingScriptBlox { get; private set; }
         public event Action? OnScriptBloxLoaded;
 
-        public ScriptHubService()
+        public ScriptHubService(IScriptProvider? provider = null)
         {
-            _httpClient = new HttpClient();
-            _httpClient.DefaultRequestHeaders.Add("User-Agent", "NovaX-Executor/2.1");
-            _httpClient.Timeout = TimeSpan.FromSeconds(8);
-
+            _provider = provider ?? new ScriptBloxProvider();
             EnsureScriptsDirectory();
             LoadLocalAndBuiltInScripts();
             _ = FetchScriptBloxScriptsAsync();
@@ -346,87 +352,131 @@ print('[NovaX] Universal ESP Activated!')"
             });
         }
 
-        public async Task FetchScriptBloxScriptsAsync(string query = "", int page = 1)
+        // The existing collections and completion event remain the UI contract.
+        public async Task FetchScriptBloxScriptsAsync(string query = "", int page = 1,
+            CancellationToken cancellationToken = default, bool forceRefresh = false)
+        {
+            var dispatcher = App.Current?.Dispatcher;
+            if (dispatcher != null && !dispatcher.CheckAccess())
+            {
+                await dispatcher.InvokeAsync(() => FetchScriptBloxScriptsAsync(query, page, cancellationToken, forceRefresh)).Task.Unwrap();
+                return;
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+            ArgumentOutOfRangeException.ThrowIfLessThan(page, 1);
+            query = query?.Trim() ?? "";
+            var key = (query, page);
+            if (_activeTask is { IsCompleted: false } && _activeKey == key && _activeSearch?.IsCancellationRequested == false)
+            {
+                await _activeTask.WaitAsync(cancellationToken);
+                return;
+            }
+            _activeSearch?.Cancel();
+            var source = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            _activeSearch = source;
+            _activeKey = key;
+            _activeTask = FetchPageAsync(key, source, forceRefresh);
+            await _activeTask;
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+
+        private async Task FetchPageAsync((string Query, int Page) key, CancellationTokenSource source, bool forceRefresh)
         {
             IsLoadingScriptBlox = true;
+            // Ensure the active task is assigned even for a synchronous cached result.
+            await Task.Yield();
             try
             {
-                string url = string.IsNullOrWhiteSpace(query)
-                    ? $"https://scriptblox.com/api/script/fetch?page={page}"
-                    : $"https://scriptblox.com/api/script/search?q={Uri.EscapeDataString(query)}&page={page}";
-
-                var response = await _httpClient.GetStringAsync(url);
-                using var doc = JsonDocument.Parse(response);
-
-                if (doc.RootElement.TryGetProperty("result", out var resultEl) &&
-                    resultEl.TryGetProperty("scripts", out var scriptsArr))
+                source.Token.ThrowIfCancellationRequested();
+                foreach (var expired in _cache.Where(x => x.Value.Expires <= DateTimeOffset.UtcNow
+                    || (forceRefresh && x.Key.Query == key.Query)).Select(x => x.Key).ToArray())
+                    _cache.Remove(expired);
+                ScriptSearchResult result;
+                if (!forceRefresh && _cache.TryGetValue(key, out var cached)) result = cached.Result;
+                else
                 {
-                    App.Current?.Dispatcher?.Invoke(() =>
+                    result = await SearchPagesAsync(key.Query, key.Page, source.Token);
+                    source.Token.ThrowIfCancellationRequested();
+                    if (result.Status == ScriptSearchStatus.Success)
                     {
-                        if (page == 1)
-                        {
-                            ScriptBloxScripts.Clear();
-                        }
-
-                        foreach (var el in scriptsArr.EnumerateArray())
-                        {
-                            string id = el.TryGetProperty("_id", out var idProp) ? idProp.GetString() ?? "" : "";
-                            string title = el.TryGetProperty("title", out var titleProp) ? titleProp.GetString() ?? "Unknown Script" : "Unknown Script";
-                            string scriptCode = el.TryGetProperty("script", out var scriptProp) ? scriptProp.GetString() ?? "" : "";
-                            int views = el.TryGetProperty("views", out var viewsProp) ? viewsProp.GetInt32() : 0;
-                            bool verified = el.TryGetProperty("verified", out var verProp) && verProp.GetBoolean();
-                            bool requiresKey = el.TryGetProperty("key", out var keyProp) && keyProp.GetBoolean();
-
-                            string gameName = "Roblox Game";
-                            string? imgUrl = null;
-
-                            if (el.TryGetProperty("game", out var gameEl))
-                            {
-                                if (gameEl.TryGetProperty("name", out var gName)) gameName = gName.GetString() ?? "Roblox";
-                                if (gameEl.TryGetProperty("imageUrl", out var gImg)) imgUrl = gImg.GetString();
-                            }
-
-                            if (string.IsNullOrEmpty(imgUrl) && el.TryGetProperty("image", out var imgEl))
-                            {
-                                imgUrl = imgEl.GetString();
-                            }
-
-                            if (!string.IsNullOrEmpty(imgUrl) && imgUrl.StartsWith("/"))
-                            {
-                                imgUrl = "https://scriptblox.com" + imgUrl;
-                            }
-
-                            var model = new ScriptItemModel
-                            {
-                                Id = id,
-                                Title = title,
-                                Description = $"From ScriptBlox for {gameName}",
-                                Category = "ScriptBlox",
-                                ScriptCode = scriptCode,
-                                Icon = "GeoGlobe",
-                                GameName = gameName,
-                                ImageUrl = imgUrl,
-                                Views = views,
-                                IsVerified = verified,
-                                RequiresKey = requiresKey,
-                                IsScriptBlox = true
-                            };
-
-                            ScriptBloxScripts.Add(model);
-                        }
-                        RefreshFavoriteStates();
-                    });
+                        if (_cache.Count >= 16) _cache.Remove(_cache.MinBy(x => x.Value.Expires).Key);
+                        _cache[key] = (DateTimeOffset.UtcNow.AddSeconds(30), result);
+                    }
                 }
+                source.Token.ThrowIfCancellationRequested();
+                if (!ReferenceEquals(_activeSearch, source)) return;
+                LastSearchStatus = result.Status;
+                if (result.Status != ScriptSearchStatus.Success)
+                {
+                    LogService.Instance.Warn("Script Hub online search unavailable; local scripts remain available.");
+                    return;
+                }
+                // Never mix pages belonging to different searches, or append out of order.
+                if (key.Page != 1 && (_loadedQuery != key.Query || key.Page != CurrentPage + 1)) return;
+                if (key.Page == 1) ScriptBloxScripts.Clear();
+                var ids = ScriptBloxScripts.Where(s => !string.IsNullOrEmpty(s.Id)).Select(s => s.Id).ToHashSet();
+                foreach (var model in result.Scripts)
+                    if (string.IsNullOrEmpty(model.Id) || ids.Add(model.Id)) ScriptBloxScripts.Add(model);
+                _loadedQuery = key.Query;
+                CurrentPage = result.Page;
+                HasMorePages = result.HasMore;
+                RefreshFavoriteStates();
             }
-            catch (Exception ex)
+            catch (OperationCanceledException) when (source.IsCancellationRequested)
             {
-                LogService.Instance.Warn($"ScriptBlox API: {ex.Message}");
+                // Superseded requests must not clear results or notify over the newer request.
             }
             finally
             {
-                IsLoadingScriptBlox = false;
-                OnScriptBloxLoaded?.Invoke();
+                if (ReferenceEquals(_activeSearch, source))
+                {
+                    _activeSearch = null;
+                    IsLoadingScriptBlox = false;
+                    OnScriptBloxLoaded?.Invoke();
+                }
+                source.Dispose();
             }
+        }
+        private async Task<ScriptSearchResult> SearchPagesAsync(string query, int page, CancellationToken cancellationToken)
+        {
+            // The current UI has no next-page action. Expand explicit searches only,
+            // leaving the initial feed and explicit page requests unchanged.
+            if (string.IsNullOrWhiteSpace(query) || page != 1)
+                return await _provider.SearchAsync(query, page, cancellationToken);
+
+            using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            budget.CancelAfter(TimeSpan.FromSeconds(25));
+            var scripts = new List<ScriptItemModel>();
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            int lastPage = 0;
+            bool hasMore = true;
+            for (int current = 1; current <= 6 && scripts.Count < 120 && hasMore; current++)
+            {
+                ScriptSearchResult result;
+                try { result = await _provider.SearchAsync(query, current, budget.Token); }
+                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+                {
+                    break; // Retain completed pages when the overall search budget expires.
+                }
+                cancellationToken.ThrowIfCancellationRequested();
+                if (result.Status != ScriptSearchStatus.Success)
+                {
+                    if (lastPage == 0) return result;
+                    break;
+                }
+                foreach (var script in result.Scripts)
+                {
+                    string id = !string.IsNullOrEmpty(script.Id) ? script.Id
+                        : Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                            System.Text.Encoding.UTF8.GetBytes(script.Title + "\n" + script.GameName + "\n" + script.ScriptCode)));
+                    if (ids.Add(id)) scripts.Add(script);
+                    if (scripts.Count == 120) break;
+                }
+                lastPage = result.Page;
+                hasMore = result.HasMore && result.Scripts.Count > 0;
+            }
+            return new(scripts, lastPage, hasMore,
+                lastPage == 0 ? ScriptSearchStatus.Unavailable : ScriptSearchStatus.Success);
         }
 
         public void RefreshFavoriteStates()

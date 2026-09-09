@@ -8,6 +8,7 @@ namespace NovaX.Models
         public string Id { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public string Author { get; set; } = string.Empty;
         public string Category { get; set; } = "General";
         public string ScriptCode { get; set; } = string.Empty;
         public string? ScriptUrl { get; set; }

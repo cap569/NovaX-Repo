@@ -1536,6 +1536,11 @@ namespace NovaX
 
                 if (string.IsNullOrEmpty(query)) return true;
 
+                // Remote search can match indexed metadata beyond the visible title/game.
+                // Keep those matches, but still honor the user's selected category above.
+                if (s.IsScriptBlox && string.Equals(query, ScriptHubService.Instance.LoadedSearchQuery,
+                    StringComparison.OrdinalIgnoreCase)) return true;
+
                 return (s.Title != null && s.Title.ToLowerInvariant().Contains(query)) ||
                        (s.Description != null && s.Description.ToLowerInvariant().Contains(query)) ||
                        (s.GameName != null && s.GameName.ToLowerInvariant().Contains(query)) ||
@@ -1583,7 +1588,9 @@ namespace NovaX
             LogService.Instance.Info($"Searching ScriptBlox for: '{query}'...");
             await ScriptHubService.Instance.FetchScriptBloxScriptsAsync(query);
             ApplyScriptFilter();
-            LogService.Instance.Success($"Found {ScriptHubService.Instance.ScriptBloxScripts.Count} scripts from ScriptBlox.");
+            if (query == txtSearchScript.Text.Trim() && ScriptHubService.Instance.LastSearchStatus == ScriptSearchStatus.Success
+                && !ScriptHubService.Instance.IsLoadingScriptBlox)
+                LogService.Instance.Success($"Found {ScriptHubService.Instance.ScriptBloxScripts.Count} scripts from ScriptBlox.");
         }
 
         private async void BtnScriptExecute_Click(object sender, RoutedEventArgs e)
@@ -1641,7 +1648,7 @@ namespace NovaX
         private async void BtnRefreshScripts_Click(object sender, RoutedEventArgs e)
         {
             ScriptHubService.Instance.LoadLocalAndBuiltInScripts();
-            await ScriptHubService.Instance.FetchScriptBloxScriptsAsync();
+            await ScriptHubService.Instance.FetchScriptBloxScriptsAsync(forceRefresh: true);
             ApplyScriptFilter();
             LogService.Instance.Info("Script Hub and ScriptBlox refreshed.");
         }
