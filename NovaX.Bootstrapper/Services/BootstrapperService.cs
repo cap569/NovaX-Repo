@@ -16,8 +16,8 @@ namespace NovaX.Bootstrapper.Services
         public static BootstrapperService Instance => _instance ??= new BootstrapperService();
 
         private const string VersionEndpoint = "https://getnovaxv2.vercel.app/version.json";
-        public const string CurrentTargetVersion = "2.3.5";
-        public const string CurrentExpectedSha256 = "7b2c6cda5b54d3eee99b3630922e19e57408d4473fa26f75eb0ca7db3ec209ce";
+        public const string CurrentTargetVersion = "2.4.0";
+        public const string CurrentExpectedSha256 = "14e837e49f988fc132d8bad9e6a0ef9be9b3e9f3e96e76831e9cc0347525e024";
         public const string DefaultDownloadUrl = "https://getnovaxv2.vercel.app/downloads/NovaX_Latest.zip";
 
         private string GetCredentialFilePath()
@@ -392,13 +392,15 @@ namespace NovaX.Bootstrapper.Services
                     string remoteSha = doc.RootElement.TryGetProperty("sha256", out var sh) ? sh.GetString() ?? "" : "";
                     string downloadUrl = doc.RootElement.TryGetProperty("downloadUrl", out var dl) ? dl.GetString() ?? DefaultDownloadUrl : DefaultDownloadUrl;
 
-                    // Remote version.json SHA must match CurrentExpectedSha256 for V2.3.5, otherwise fail-closed
-                    bool remoteShaValid = !string.IsNullOrWhiteSpace(remoteSha) &&
-                                          string.Equals(remoteSha.Trim(), CurrentExpectedSha256, StringComparison.OrdinalIgnoreCase);
+                    string cleanRemoteSha = remoteSha?.Trim().ToLowerInvariant() ?? "";
+                    bool remoteShaValid = !string.IsNullOrWhiteSpace(cleanRemoteSha) && cleanRemoteSha.Length == 64;
 
                     if (remoteShaValid)
                     {
-                        bool needsRemoteUpdate = isOutdated || (!string.IsNullOrEmpty(remoteVer) && remoteVer != currentLocalVer);
+                        bool needsRemoteUpdate = !File.Exists(localExe) ||
+                                                 (!string.IsNullOrEmpty(remoteVer) && remoteVer != currentLocalVer) ||
+                                                 string.IsNullOrEmpty(localInstalledSha) ||
+                                                 !string.Equals(localInstalledSha, cleanRemoteSha, StringComparison.OrdinalIgnoreCase);
 
                         if (needsRemoteUpdate)
                         {
@@ -489,14 +491,15 @@ namespace NovaX.Bootstrapper.Services
                                         }
                                     }
 
-                                    // SHA-256 Fail-Closed Check: downloaded package must match CurrentExpectedSha256 exactly
+                                    // SHA-256 Fail-Closed Check: downloaded package must match remote version.json SHA exactly
                                     bool integrityPassed = false;
+                                    string actualHash = "";
                                     using (var sha = SHA256.Create())
                                     using (var fsCheck = File.OpenRead(tempFile))
                                     {
                                         byte[] hashBytes = sha.ComputeHash(fsCheck);
-                                        string actualHash = Convert.ToHexString(hashBytes).ToLowerInvariant();
-                                        if (string.Equals(actualHash, CurrentExpectedSha256, StringComparison.OrdinalIgnoreCase))
+                                        actualHash = Convert.ToHexString(hashBytes).ToLowerInvariant();
+                                        if (string.Equals(actualHash, cleanRemoteSha, StringComparison.OrdinalIgnoreCase))
                                         {
                                             integrityPassed = true;
                                         }
@@ -512,7 +515,7 @@ namespace NovaX.Bootstrapper.Services
                                         SafeExtractApplicationArchive(dlArchive, binDir);
 
                                         File.WriteAllText(localVersionFile, json);
-                                        File.WriteAllText(localReleaseShaFile, CurrentExpectedSha256);
+                                        File.WriteAllText(localReleaseShaFile, actualHash);
                                         updateInstalled = true;
                                         isOutdated = false;
                                     }
@@ -662,7 +665,7 @@ namespace NovaX.Bootstrapper.Services
             string[] candidates = new[]
             {
                 Path.Combine(appDataBin, "NovaX.exe"),      // canonical — always preferred
-                Path.Combine(downloadsNovaX, "NovaX.exe"),  // current V2.3.5
+                Path.Combine(downloadsNovaX, "NovaX.exe"),  // current V2.4.0
                 Path.Combine(baseDir, "NovaX.exe")
             };
 

@@ -199,7 +199,7 @@ namespace NovaX
             }
 
             Tabs.Clear();
-            AddNewTab("-- NovaX V2.3.5\nprint(\"Welcome to NovaX V2.3.5!\")\n", "Main.lua");
+            AddNewTab("-- NovaX V2.4.0\nprint(\"Welcome to NovaX V2.4.0!\")\n", "Main.lua");
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -2666,8 +2666,14 @@ print('========================================')
                 try
                 {
                     string currentTheme = ConfigService.Instance.Settings.Theme?.ToLowerInvariant() ?? "novax";
-                    string currentAccent = (currentTheme == "black" || currentTheme == "oled") ? "#ffffff" : 
-                                           ((currentTheme == "purple" || currentTheme == "roxo") ? "#a855f7" : (ConfigService.Instance.Settings.CustomAccentHex ?? "#2684ff"));
+                    string currentAccent = (currentTheme == "emerald" || currentTheme == "green" || currentTheme == "matrix") ? "#10b981" :
+                                           (currentTheme == "crimson" || currentTheme == "red" || currentTheme == "blood") ? "#ef4444" :
+                                           (currentTheme == "amber" || currentTheme == "orange" || currentTheme == "sunset") ? "#f59e0b" :
+                                           (currentTheme == "sakura" || currentTheme == "rose" || currentTheme == "pink") ? "#f43f5e" :
+                                           (currentTheme == "black" || currentTheme == "oled") ? "#ffffff" :
+                                           (currentTheme == "midnight") ? "#0ea5e9" :
+                                           ((currentTheme == "purple" || currentTheme == "roxo") ? "#a855f7" :
+                                           (!string.IsNullOrEmpty(ConfigService.Instance.Settings.CustomAccentHex) ? ConfigService.Instance.Settings.CustomAccentHex : "#2684ff"));
                     webViewEditor.CoreWebView2.ExecuteScriptAsync($"if(window.setMonacoTheme) window.setMonacoTheme('{currentTheme}', '{currentAccent}');");
                 }
                 catch { }
@@ -2679,6 +2685,8 @@ print('========================================')
             if (sender is RadioButton rb && rb.Tag is string themeName)
             {
                 ConfigService.Instance.Settings.Theme = themeName;
+                ConfigService.Instance.Settings.CustomAccentHex = string.Empty;
+                if (txtCustomHex != null) txtCustomHex.Text = string.Empty;
                 ThemeService.Instance.ApplyTheme(themeName);
                 ConfigService.Instance.Save();
                 RenderTabs();

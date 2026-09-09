@@ -207,6 +207,7 @@ namespace NovaX.Services
             res["CyanAccentBrush"] = new SolidColorBrush(Color.FromRgb(216, 180, 254));
             res["BadgeBgBrush"] = new SolidColorBrush(Color.FromRgb(168, 85, 247));
             res["BadgeFgBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
+            res["AutoExecIconBrush"] = new SolidColorBrush(Color.FromRgb(148, 163, 184));
 
             var primGrad = new LinearGradientBrush(Color.FromRgb(168, 85, 247), Color.FromRgb(126, 34, 206), new Point(0, 0), new Point(1, 1));
             res["PrimaryGradient"] = primGrad;

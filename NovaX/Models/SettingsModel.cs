@@ -26,11 +26,11 @@ namespace NovaX.Models
         public double SidebarWidth { get; set; } = 190.4;
         public bool DiscordRpcEnabled { get; set; } = true;
         public string DiscordRpcDetails { get; set; } = "Editing Main.luau";
-        public string DiscordRpcState { get; set; } = "NovaX V2.3.5";
+        public string DiscordRpcState { get; set; } = "NovaX V2.4.0";
         public string DiscordRpcClientId { get; set; } = "1541885330506911784";
         public bool DiscordRpcShowGame { get; set; } = false;
         public string DiscordRpcLargeImageUrl { get; set; } = "https://cdn.corenexis.com/files/b/91718921440.png";
-        public string DiscordRpcLargeImageText { get; set; } = "NovaX V2.3.5";
+        public string DiscordRpcLargeImageText { get; set; } = "NovaX V2.4.0";
         public string DiscordRpcSmallImageText { get; set; } = "Rogue - Level 100";
         public string DiscordRpcPartyId { get; set; } = "ae488379-351d-4a4f-ad32-2b9b01c91657";
         public int DiscordRpcPartySize { get; set; } = 1;
@@ -42,7 +42,7 @@ namespace NovaX.Models
         public bool IsScriptDrawerOpen { get; set; } = true;
         public string EditorFontFamily { get; set; } = "JetBrains Mono";
         public double GlowIntensity { get; set; } = 1.0;
-        public string AttachNotifyTitle { get; set; } = "NovaX V2.3.5";
+        public string AttachNotifyTitle { get; set; } = "NovaX V2.4.0";
         public string AttachNotifyBody { get; set; } = "Successfully Attached!";
         public bool ConsoleAutoScroll { get; set; } = true;
         public bool HasCompletedWelcome { get; set; } = false;

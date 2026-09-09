@@ -1267,7 +1267,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let i = 0; i < byteArr.length; i += 25) {
             chunked.push(byteArr.slice(i, i + 25).join(', '));
         }
-        const header = "--[[ NovaX V2.3.5 Protected Script | Hex-Byte Encryption ]]--\n";
+        const header = "--[[ NovaX V2.4.0 Protected Script | Hex-Byte Encryption ]]--\n";
         const payload = "local " + varChar + " = string.char;\n" +
             "local " + varStr + " = {\n    " + chunked.join(',\n    ') + "\n};\n" +
             "local " + varFn + " = \"\";\n" +
@@ -1293,7 +1293,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let i = 0; i < xorBytes.length; i += 25) {
             chunked.push(xorBytes.slice(i, i + 25).join(', '));
         }
-        const header = "--[[ NovaX V2.3.5 VM Wrapper | Anti-Tamper Virtual Closure ]]--\n";
+        const header = "--[[ NovaX V2.4.0 VM Wrapper | Anti-Tamper Virtual Closure ]]--\n";
         const payload = "local " + vKeyName + " = " + vKey + ";\n" +
             "local " + vTable + " = { " + chunked.join(', ') + " };\n" +
             "local " + vOut + " = {};\n" +

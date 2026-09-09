@@ -2,10 +2,12 @@ const { RedisClient, hashCredential } = require('./_redis.js');
 
 function parseCookies(cookieHeader) {
     const list = {};
-    if (!cookieHeader) return list;
+    if (!cookieHeader || typeof cookieHeader !== 'string') return list;
     cookieHeader.split(';').forEach(cookie => {
         const parts = cookie.split('=');
-        list[parts.shift().trim()] = decodeURI(parts.join('='));
+        if (parts.length >= 2) {
+            list[parts.shift().trim()] = decodeURIComponent(parts.join('='));
+        }
     });
     return list;
 }
@@ -33,20 +35,28 @@ module.exports = async (req, res) => {
     const cookies = parseCookies(req.headers['cookie']);
     const rawSessionId = cookies['novax_lv_session'];
 
-    if (!rawSessionId || rawSessionId.trim() === '') {
+    if (!rawSessionId || typeof rawSessionId !== 'string' || rawSessionId.trim() === '') {
         return res.status(403).json({
             success: false,
             error: 'Linkvertise authorization session required. Please complete verification on the download page.'
         });
     }
 
-    const sessionHash = hashCredential(rawSessionId);
+    const sessionHash = hashCredential(rawSessionId.trim());
     const sessionRecordRaw = await redis.get(`session:${sessionHash}`);
 
     if (!sessionRecordRaw) {
         return res.status(403).json({
             success: false,
             error: 'Authorization session has expired or is invalid.'
+        });
+    }
+
+    const sessionRecord = typeof sessionRecordRaw === 'string' ? JSON.parse(sessionRecordRaw) : sessionRecordRaw;
+    if (!sessionRecord || (typeof sessionRecord.expiresAt === 'number' && Date.now() >= sessionRecord.expiresAt)) {
+        return res.status(403).json({
+            success: false,
+            error: 'Authorization session has expired.'
         });
     }
 

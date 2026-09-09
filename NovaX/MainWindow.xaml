@@ -85,7 +85,7 @@
                                 CornerRadius="12"
                                 Padding="8,3"
                                 VerticalAlignment="Center">
-                            <TextBlock Text="v2.3.5"
+                            <TextBlock Text="v2.4.0"
                                        Foreground="{DynamicResource PrimaryLightBrush}"
                                        FontSize="11"
                                        FontWeight="SemiBold" />
@@ -1611,7 +1611,7 @@
 
                                         <!-- 3. End Process -->
                                         <Button Grid.Column="2"
-                                                Style="{StaticResource GlassActionButton}"
+                                                Style="{StaticResource DestructiveButton}"
                                                 Click="BtnRobloxKill_Click"
                                                 HorizontalAlignment="Stretch"
                                                 Height="38"
@@ -2095,9 +2095,9 @@
                                                      <TextBlock Text="{DynamicResource Loc_Settings_Glow_Desc}" Style="{StaticResource SettingsDescription}" />
                                                  </StackPanel>
                                                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                     <RadioButton x:Name="rbGlowLow" Content="{DynamicResource Loc_Settings_Glow_Low}" GroupName="GlowGroup" Style="{StaticResource ThemeSwatchButton}" Tag="0.3" Click="RbGlow_Click" Margin="0,0,6,0" Padding="8,4" FontSize="11" />
-                                                     <RadioButton x:Name="rbGlowMed" Content="{DynamicResource Loc_Settings_Glow_Med}" GroupName="GlowGroup" Style="{StaticResource ThemeSwatchButton}" Tag="0.6" Click="RbGlow_Click" Margin="0,0,6,0" Padding="8,4" FontSize="11" IsChecked="True" />
-                                                     <RadioButton x:Name="rbGlowHigh" Content="{DynamicResource Loc_Settings_Glow_High}" GroupName="GlowGroup" Style="{StaticResource ThemeSwatchButton}" Tag="1.0" Click="RbGlow_Click" Padding="8,4" FontSize="11" />
+                                                      <RadioButton x:Name="rbGlowLow" Content="{DynamicResource Loc_Settings_Glow_Low}" GroupName="GlowGroup" Style="{StaticResource GlowIntensityButton}" Tag="0.3" Click="RbGlow_Click" Margin="0,0,6,0" />
+                                                      <RadioButton x:Name="rbGlowMed" Content="{DynamicResource Loc_Settings_Glow_Med}" GroupName="GlowGroup" Style="{StaticResource GlowIntensityButton}" Tag="0.6" Click="RbGlow_Click" Margin="0,0,6,0" IsChecked="True" />
+                                                      <RadioButton x:Name="rbGlowHigh" Content="{DynamicResource Loc_Settings_Glow_High}" GroupName="GlowGroup" Style="{StaticResource GlowIntensityButton}" Tag="1.0" Click="RbGlow_Click" />
                                                  </StackPanel>
                                              </Grid>
                                          </Border>
@@ -2384,7 +2384,7 @@
                                                     <TextBlock Text="Kill Roblox Process" FontWeight="SemiBold" Foreground="#f87171" FontSize="12.5" />
                                                     <TextBlock Text="Instantly force close all active Roblox client instances safely." Style="{StaticResource SettingsDescription}" />
                                                 </StackPanel>
-                                                <Button Grid.Column="1" Style="{StaticResource GlassActionButton}" Background="#3b1116" BorderBrush="#7f1d1d" Padding="14,6" Click="BtnKillRoblox_Click">
+                                                <Button Grid.Column="1" Style="{StaticResource DestructiveButton}" Padding="14,6" Click="BtnKillRoblox_Click">
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock Text="Kill Client" Foreground="#f87171" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" />
                                                     </StackPanel>

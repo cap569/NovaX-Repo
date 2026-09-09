@@ -1,11 +1,11 @@
-﻿<div align="center">
+<div align="center">
 
-# 🚀 NovaX V2.3.5 — Roblox Luau Executor Suite
+# 🚀 NovaX V2.4.0 — Roblox Luau Executor Suite
 
 **A next-generation, ultra-lightweight, and high-performance Roblox script execution suite built with WPF (.NET 9), Monaco Editor, Discord RPC 2.0, Anti-Bypass Web Gateway, and standalone Bootstrapper.**
 
 [![.NET 9.0](https://img.shields.io/badge/.NET-9.0_Windows-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![Version](https://img.shields.io/badge/Version-v2.3.5_Release-00c853?style=for-the-badge)](https://getnovaxv2.vercel.app)
+[![Version](https://img.shields.io/badge/Version-v2.4.0_Release-00c853?style=for-the-badge)](https://getnovaxv2.vercel.app)
 [![License](https://img.shields.io/badge/License-Proprietary_%2F_Closed_Source-red?style=for-the-badge)](#-license--terms)
 [![UI: WPF](https://img.shields.io/badge/UI-WPF_XAML-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://learn.microsoft.com/visualstudio/designers/getting-started-with-wpf)
 [![Monaco Editor](https://img.shields.io/badge/Editor-Monaco_Luau-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://microsoft.github.io/monaco-editor/)
@@ -18,7 +18,7 @@
 
 ---
 
-## 🌟 What's New in v2.3.5
+## 🌟 What's New in v2.4.0
 
 - ⚡ **Velocity API Migration:** Updated the execution provider for the v2.3.5 release.
 - 🛡️ **Administrator Elevation:** Added automatic Administrator elevation through the application manifest.

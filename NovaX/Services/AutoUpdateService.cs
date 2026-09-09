@@ -15,7 +15,7 @@ namespace NovaX.Services
         private static AutoUpdateService? _instance;
         public static AutoUpdateService Instance => _instance ??= new AutoUpdateService();
 
-        public const string CurrentVersion = "2.3.5";
+        public const string CurrentVersion = "2.4.0";
         private const string VersionEndpoint = "https://getnovaxv2.vercel.app/version.json";
 
         public event Action<string>? OnUpdateStatusChanged;

@@ -1,7 +1,9 @@
 using System;
 using System.IO;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
 using NovaX.Bootstrapper.Services;
@@ -10,9 +12,12 @@ namespace NovaX.Bootstrapper
 {
     public partial class MainWindow : Window
     {
+        private enum BootstrapperActionState { Install, Update, Launch }
+
         private bool _isBootstrapping = false;
         private string? _pendingExePath = null;
         private bool _hasLaunched = false;
+        private BootstrapperActionState _actionState = BootstrapperActionState.Install;
 
         public MainWindow()
         {
@@ -22,22 +27,128 @@ namespace NovaX.Bootstrapper
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            RefreshInstallationState();
             ApplyLocalization();
-            StartBootstrapSequence();
+        }
+
+        private void RefreshInstallationState()
+        {
+            var bootService = BootstrapperService.Instance;
+            string binDir = bootService.GetAppBinDirectory();
+            string localExe = Path.Combine(binDir, "NovaX.exe");
+            string localVersionFile = Path.Combine(binDir, "version.json");
+            string localReleaseShaFile = Path.Combine(binDir, "release_sha.dat");
+
+            if (!File.Exists(localExe))
+            {
+                _actionState = BootstrapperActionState.Install;
+                return;
+            }
+
+            string currentLocalVer = "";
+            if (File.Exists(localVersionFile))
+            {
+                try
+                {
+                    using var ldoc = JsonDocument.Parse(File.ReadAllText(localVersionFile));
+                    currentLocalVer = ldoc.RootElement.TryGetProperty("version", out var lv) ? lv.GetString() ?? "" : "";
+                }
+                catch { }
+            }
+
+            string localInstalledSha = "";
+            try
+            {
+                if (File.Exists(localReleaseShaFile))
+                    localInstalledSha = File.ReadAllText(localReleaseShaFile).Trim().ToLowerInvariant();
+            }
+            catch { }
+
+            bool isOutdated = currentLocalVer != BootstrapperService.CurrentTargetVersion ||
+                              !string.Equals(localInstalledSha, BootstrapperService.CurrentExpectedSha256, StringComparison.OrdinalIgnoreCase);
+
+            _actionState = isOutdated ? BootstrapperActionState.Update : BootstrapperActionState.Launch;
         }
 
         private void ApplyLocalization()
         {
             var loc = BootstrapperLocalizationService.Instance;
-            txtTitle.Text = loc.Get("App_Title", "NovaX Bootstrapper V2.3.5");
+            txtTitle.Text = loc.Get("App_Title", "NovaX Bootstrapper V2.4.0");
             txtTagline.Text = loc.Get("Tagline", "NEXT-GEN LUAU EXECUTION ENGINE");
             btnMinimize.ToolTip = loc.Get("ToolTip_Minimize", "Minimize");
             btnClose.ToolTip = loc.Get("ToolTip_Close", "Close");
             txtRetryBtn.Text = loc.Get("Btn_Retry", "Retry");
 
-            txtNoticeTitle.Text = loc.Get("Notice_Title", "NovaX V2.3.5 Ready!");
-            txtNoticeDesc.Text = loc.Get("Notice_Desc", "NovaX V2.3.5 has been installed and saved to your Downloads folder for easy access.");
-            txtNoticeBtnLaunch.Text = loc.Get("Notice_Btn_Launch", "Open NovaX V2.3.5");
+            // Sync language radio buttons
+            if (rbLangEn != null) rbLangEn.IsChecked = loc.CurrentLanguage == "en";
+            if (rbLangPt != null) rbLangPt.IsChecked = loc.CurrentLanguage == "pt-BR";
+            if (rbLangEs != null) rbLangEs.IsChecked = loc.CurrentLanguage == "es";
+
+            txtNoticeTitle.Text = loc.Get("Notice_Title", "NovaX V2.4.0 Ready!");
+            txtNoticeDesc.Text = loc.Get("Notice_Desc", "NovaX V2.4.0 has been installed and saved to your Downloads folder for easy access.");
+            txtNoticeBtnLaunch.Text = loc.Get("Notice_Btn_Launch", "Open NovaX V2.4.0");
+            txtRepair.Text = loc.Get("Btn_Repair", "Repair");
+
+            if (!_isBootstrapping)
+            {
+                switch (_actionState)
+                {
+                    case BootstrapperActionState.Install:
+                        txtMainAction.Text = loc.Get("Btn_Install", "Install");
+                        if (iconMainAction != null && TryFindResource("GeoDownload") is System.Windows.Media.Geometry geoDl)
+                            iconMainAction.Data = geoDl;
+                        txtStatus.Text = loc.Get("Status_NotInstalled", "Ready to install NovaX V2.4.0");
+                        btnRepair.Visibility = Visibility.Collapsed;
+                        break;
+                    case BootstrapperActionState.Update:
+                        txtMainAction.Text = loc.Get("Btn_Update", "Update");
+                        if (iconMainAction != null && TryFindResource("GeoRefresh") is System.Windows.Media.Geometry geoRef)
+                            iconMainAction.Data = geoRef;
+                        txtStatus.Text = loc.Get("Status_UpdateAvailable", "Update available for NovaX V2.4.0");
+                        btnRepair.Visibility = Visibility.Collapsed;
+                        break;
+                    case BootstrapperActionState.Launch:
+                        txtMainAction.Text = loc.Get("Btn_Launch", "Launch");
+                        if (iconMainAction != null && TryFindResource("GeoPlay") is System.Windows.Media.Geometry geoPlay)
+                            iconMainAction.Data = geoPlay;
+                        txtStatus.Text = loc.Get("Status_Installed", "NovaX V2.4.0 is installed and ready");
+                        btnRepair.Visibility = Visibility.Visible;
+                        break;
+                }
+            }
+        }
+
+        private void RbLang_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Tag is string lang)
+            {
+                BootstrapperLocalizationService.Instance.SetLanguage(lang);
+                ApplyLocalization();
+            }
+        }
+
+        private void BtnMainAction_Click(object sender, RoutedEventArgs e)
+        {
+            if (_actionState == BootstrapperActionState.Launch)
+            {
+                string targetExe = Path.Combine(BootstrapperService.Instance.GetAppBinDirectory(), "NovaX.exe");
+                ExecuteLaunchAndExit(targetExe);
+            }
+            else
+            {
+                if (badgePercent != null) badgePercent.Visibility = Visibility.Visible;
+                btnMainAction.IsEnabled = false;
+                btnRepair.IsEnabled = false;
+                StartBootstrapSequence();
+            }
+        }
+
+        private void BtnRepair_Click(object sender, RoutedEventArgs e)
+        {
+            if (badgePercent != null) badgePercent.Visibility = Visibility.Visible;
+            btnMainAction.IsEnabled = false;
+            btnRepair.IsEnabled = false;
+            StartBootstrapSequence();
         }
 
         private async void StartBootstrapSequence()
@@ -48,6 +159,7 @@ namespace NovaX.Bootstrapper
             panelProgress.Visibility = Visibility.Visible;
             panelNotice.Visibility = Visibility.Collapsed;
             gridErrorAction.Visibility = Visibility.Collapsed;
+            if (badgePercent != null) badgePercent.Visibility = Visibility.Visible;
 
             var loc = BootstrapperLocalizationService.Instance;
             var bootService = BootstrapperService.Instance;
@@ -87,10 +199,12 @@ namespace NovaX.Bootstrapper
                     SetStatus(loc.Get("Status_Error_NotFound", "Error: NovaX.exe binary not found."), 90, isError: true);
                     gridErrorAction.Visibility = Visibility.Visible;
                     _isBootstrapping = false;
+                    btnMainAction.IsEnabled = true;
+                    btnRepair.IsEnabled = true;
                     return;
                 }
 
-                SetStatus(loc.Get("Step_Ready", "Ready! Launching NovaX V2.3.5..."), 100);
+                SetStatus(loc.Get("Step_Ready", "Ready! Launching NovaX V2.4.0..."), 100);
                 await Task.Delay(300);
 
                 _pendingExePath = exePath;
@@ -103,6 +217,8 @@ namespace NovaX.Bootstrapper
                 SetStatus(string.Format(loc.Get("Status_Error_Generic", "Bootstrap error: {0}"), ex.Message), 90, isError: true);
                 gridErrorAction.Visibility = Visibility.Visible;
                 _isBootstrapping = false;
+                btnMainAction.IsEnabled = true;
+                btnRepair.IsEnabled = true;
             }
         }
 
