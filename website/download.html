@@ -391,7 +391,7 @@
             return Math.abs(hash).toString(36);
         }
 
-        function initGateway() {
+        async function initGateway() {
             const urlParams = new URLSearchParams(window.location.search);
             const referrer = document.referrer.toLowerCase();
             const now = Date.now();
@@ -403,8 +403,19 @@
             }
 
             const visitorHash = urlParams.get('hash') || urlParams.get('linkvertise_hash') || '';
-            if (visitorHash && visitorHash.trim() !== '') {
-                showVerifiedState();
+            // HttpOnly authorization survives same-origin tabs/redirects; sessionStorage
+            // and referrer do not. Ask the server before applying local flow friction.
+            try {
+                if (await requestDownloadAuthorization(visitorHash)) {
+                    showVerifiedState();
+                    return;
+                }
+            } catch {
+                showBlockedState("Unable to reach authorization server. Please try again.");
+                return;
+            }
+            if (visitorHash.trim()) {
+                showBlockedState("Server authorization failed. Please restart the download flow.");
                 return;
             }
 
@@ -412,13 +423,17 @@
             const isFromLinkvertise = referrer.includes("linkvertise") || referrer.includes("link-target.net") || referrer.includes("link-to.net");
             const hasExplicitToken = urlParams.has("token") || urlParams.get("unlocked") === "true";
 
-            const storedSessionTime = parseInt(sessionStorage.getItem("novax_handshake_ts") || "0", 10);
-            const storedHash = sessionStorage.getItem("novax_handshake_hash");
+            let storedSessionTime = 0;
+            let storedHash = null;
+            try {
+                storedSessionTime = parseInt(sessionStorage.getItem("novax_handshake_ts") || "0", 10);
+                storedHash = sessionStorage.getItem("novax_handshake_hash");
+            } catch { /* Storage restrictions cannot grant authorization. */ }
             const timeElapsed = now - storedSessionTime;
 
             const isLegitSession = storedSessionTime > 0 && 
                                   storedHash === generateHandshakeHash(storedSessionTime, "lv") &&
-                                  timeElapsed >= 8000;
+                                  timeElapsed >= 8000 && timeElapsed < 300000;
 
             if ((isFromLinkvertise && (isLegitSession || hasExplicitToken)) || (hasExplicitToken && isLegitSession)) {
                 sessionStorage.removeItem("novax_handshake_ts");
@@ -432,8 +447,10 @@
         function startLinkvertiseStep() {
             const now = Date.now();
             const hash = generateHandshakeHash(now, "lv");
-            sessionStorage.setItem("novax_handshake_ts", now.toString());
-            sessionStorage.setItem("novax_handshake_hash", hash);
+            try {
+                sessionStorage.setItem("novax_handshake_ts", now.toString());
+                sessionStorage.setItem("novax_handshake_hash", hash);
+            } catch { /* Server-side Linkvertise verification remains mandatory. */ }
 
             window.location.href = LINKVERTISE_URL;
         }
@@ -500,6 +517,22 @@
 
         let isAuthInProgress = false;
         let cachedDownloadEndpoint = null;
+        let cachedDownloadExpiresAt = 0;
+
+        async function requestDownloadAuthorization(visitorHash) {
+            const resp = await fetch('/api/token', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ resource: 'setup', hash: visitorHash })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.success || !data.downloadEndpoint ||
+                !Number.isFinite(data.expiresAt) || data.expiresAt <= Date.now()) return false;
+            cachedDownloadEndpoint = data.downloadEndpoint;
+            cachedDownloadExpiresAt = data.expiresAt;
+            return true;
+        }
 
         function startFileDownload(endpoint) {
             if (!endpoint) return;
@@ -512,7 +545,7 @@
         }
 
         async function triggerSecureDownload() {
-            if (cachedDownloadEndpoint) {
+            if (cachedDownloadEndpoint && Date.now() < cachedDownloadExpiresAt - 1000) {
                 startFileDownload(cachedDownloadEndpoint);
                 return;
             }
@@ -526,27 +559,10 @@
                 const urlParams = new URLSearchParams(window.location.search);
                 const visitorHash = urlParams.get('hash') || urlParams.get('linkvertise_hash') || '';
 
-                const resp = await fetch('/api/token', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        resource: 'setup',
-                        hash: visitorHash
-                    })
-                });
-
-                if (resp.ok) {
-                    const data = await resp.json();
-                    if (data && data.downloadEndpoint) {
-                        cachedDownloadEndpoint = data.downloadEndpoint;
-                        startFileDownload(cachedDownloadEndpoint);
-                        return;
-                    }
+                if (await requestDownloadAuthorization(visitorHash)) {
+                    startFileDownload(cachedDownloadEndpoint);
                 } else {
-                    const errData = await resp.json().catch(() => ({}));
-                    showBlockedState(errData.error || "Server authorization failed. Please restart the download flow.");
+                    showBlockedState("Server authorization failed. Please restart the download flow.");
                 }
             } catch (e) {
                 showBlockedState("Unable to reach authorization server. Please try again.");

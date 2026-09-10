@@ -1,17 +1,7 @@
 const crypto = require('crypto');
 const { RedisClient, hashCredential } = require('./_redis.js');
 
-function parseCookies(cookieHeader) {
-    const list = {};
-    if (!cookieHeader || typeof cookieHeader !== 'string') return list;
-    cookieHeader.split(';').forEach(cookie => {
-        const parts = cookie.split('=');
-        if (parts.length >= 2) {
-            list[parts.shift().trim()] = decodeURIComponent(parts.join('='));
-        }
-    });
-    return list;
-}
+const { parseCookies } = require('./_cookies.js');
 
 function generateSignedToken(resource, secret) {
     const version = 'v1';

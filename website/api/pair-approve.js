@@ -1,16 +1,6 @@
 const { RedisClient, hashCredential } = require('./_redis.js');
 
-function parseCookies(cookieHeader) {
-    const list = {};
-    if (!cookieHeader || typeof cookieHeader !== 'string') return list;
-    cookieHeader.split(';').forEach(cookie => {
-        const parts = cookie.split('=');
-        if (parts.length >= 2) {
-            list[parts.shift().trim()] = decodeURIComponent(parts.join('='));
-        }
-    });
-    return list;
-}
+const { parseCookies } = require('./_cookies.js');
 
 module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
@@ -53,7 +43,7 @@ module.exports = async (req, res) => {
     }
 
     const sessionRecord = typeof sessionRecordRaw === 'string' ? JSON.parse(sessionRecordRaw) : sessionRecordRaw;
-    if (!sessionRecord || (typeof sessionRecord.expiresAt === 'number' && Date.now() >= sessionRecord.expiresAt)) {
+    if (!sessionRecord || !Number.isFinite(sessionRecord.expiresAt) || Date.now() >= sessionRecord.expiresAt) {
         return res.status(403).json({
             success: false,
             error: 'Authorization session has expired.'
@@ -72,6 +62,9 @@ module.exports = async (req, res) => {
     }
 
     const pairRecord = typeof pairRecordRaw === 'string' ? JSON.parse(pairRecordRaw) : pairRecordRaw;
+    if (!pairRecord || !Number.isFinite(pairRecord.expiresAt) || Date.now() >= pairRecord.expiresAt) {
+        return res.status(403).json({ success: false, error: 'Pairing request expired. Please restart pairing in Setup.' });
+    }
     if (pairRecord.approved) {
         return res.status(200).json({ success: true, message: 'Already approved.' });
     }
@@ -79,7 +72,7 @@ module.exports = async (req, res) => {
     // Mark pairing as approved in Redis
     pairRecord.approved = true;
     pairRecord.approvedAt = Date.now();
-    await redis.setEx(`pair:${pairId}`, 300, pairRecord);
+    await redis.setEx(`pair:${pairId}`, Math.max(1, Math.ceil((pairRecord.expiresAt - Date.now()) / 1000)), pairRecord);
 
     return res.status(200).json({
         success: true,

@@ -111,6 +111,7 @@
             try {
                 const resp = await fetch('/api/pair-approve', {
                     method: 'POST',
+                    credentials: 'same-origin',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ pairId: pairId })
                 });

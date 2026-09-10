@@ -33,6 +33,9 @@ module.exports = async (req, res) => {
     }
 
     const pairRecord = typeof pairRecordRaw === 'string' ? JSON.parse(pairRecordRaw) : pairRecordRaw;
+    if (!pairRecord || !Number.isFinite(pairRecord.expiresAt) || Date.now() >= pairRecord.expiresAt) {
+        return res.status(403).json({ success: false, error: 'Pairing request expired. Please restart pairing.' });
+    }
 
     // Verify claimSecret
     const suppliedSecretHash = hashCredential(claimSecret);
